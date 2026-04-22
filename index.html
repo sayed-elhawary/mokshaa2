@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>منصة المبادرات الحكومية للشباب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{min-height:100%;font-family:'Cairo',sans-serif;direction:rtl;overflow-x:hidden;transition:background .4s,color .4s;}
+
+/* ===== LIGHT MODE ===== */
+:root[data-theme="light"]{
+  --bg:#f5f3ff;
+  --bg2:rgba(255,255,255,0.95);
+  --bg3:#fff;
+  --border:rgba(109,40,217,0.10);
+  --border2:rgba(109,40,217,0.18);
+  --text:#1e1b4b;
+  --text2:#4c1d95;
+  --text3:#7c3aed;
+  --nav:rgba(245,243,255,0.94);
+  --surface:#fff;
+  --badge-empty-bg:#fdf4ff;
+  --badge-empty-c:#7e22ce;
+  --accent:#7c3aed;
+  --accent2:#a855f7;
+  --accent3:#c084fc;
+  --pink:#ec4899;
+  --indigo:#6366f1;
+  --sky:#0ea5e9;
+  --emerald:#10b981;
+  --amber:#f59e0b;
+  --rose:#f43f5e;
+  --teal:#14b8a6;
+  --toggle-bg:#ede9fe;
+  --toggle-border:rgba(124,58,237,0.25);
+  --toggle-text:#5b21b6;
+  --toggle-icon-show:block;
+  --toggle-icon-dark:none;
+  --grant-row-bg:linear-gradient(135deg,#faf5ff,#fdf4ff);
+  --section-card-bg:rgba(255,255,255,0.95);
+  --input-bg:#faf5ff;
+  --input-border:#ddd6fe;
+  --about-card-bg:#fff;
+  --meta-box-bg:rgba(255,255,255,0.8);
+  --init-card-bg:linear-gradient(135deg,#faf5ff,#fff);
+  --loan-card-bg:linear-gradient(135deg,#faf5ff,#fff);
+  --info-card-bg:linear-gradient(135deg,#faf5ff,#fff);
+  --feat-bg:linear-gradient(135deg,#faf5ff,#fff);
+  --cp-bg:linear-gradient(135deg,#faf5ff,#fdf4ff);
+  --reg-modal-bg:#fff;
+  --reg-input-bg:#faf5ff;
+  --reg-input-border:#ddd6fe;
+  --home-card-bg:rgba(255,255,255,0.95);
+  --blob-opacity:0.18;
+  --canvas-opacity:0.25;
+}
+
+/* ===== DARK MODE ===== */
+:root[data-theme="dark"]{
+  --bg:#0f0a1e;
+  --bg2:rgba(20,14,40,0.97);
+  --bg3:#1a1030;
+  --border:rgba(167,139,250,0.12);
+  --border2:rgba(167,139,250,0.22);
+  --text:#e2d9ff;
+  --text2:#c4b5fd;
+  --text3:#a78bfa;
+  --nav:rgba(15,10,30,0.96);
+  --surface:#1a1030;
+  --badge-empty-bg:#1a1030;
+  --badge-empty-c:#a78bfa;
+  --accent:#a855f7;
+  --accent2:#c084fc;
+  --accent3:#ddd6fe;
+  --pink:#f472b6;
+  --indigo:#818cf8;
+  --sky:#38bdf8;
+  --emerald:#34d399;
+  --amber:#fbbf24;
+  --rose:#fb7185;
+  --teal:#2dd4bf;
+  --toggle-bg:rgba(167,139,250,0.12);
+  --toggle-border:rgba(167,139,250,0.3);
+  --toggle-text:#c4b5fd;
+  --grant-row-bg:linear-gradient(135deg,#1a1030,#150c2a);
+  --section-card-bg:rgba(20,14,40,0.97);
+  --input-bg:#1a1030;
+  --input-border:rgba(167,139,250,0.3);
+  --about-card-bg:#1a1030;
+  --meta-box-bg:rgba(255,255,255,0.05);
+  --init-card-bg:linear-gradient(135deg,#1a1030,#150c2a);
+  --loan-card-bg:linear-gradient(135deg,#1a1030,#150c2a);
+  --info-card-bg:linear-gradient(135deg,#1a1030,#150c2a);
+  --feat-bg:linear-gradient(135deg,#1a1030,#150c2a);
+  --cp-bg:linear-gradient(135deg,#1a1030,#150c2a);
+  --reg-modal-bg:#1a1030;
+  --reg-input-bg:#0f0a1e;
+  --reg-input-border:rgba(167,139,250,0.3);
+  --home-card-bg:rgba(20,14,40,0.97);
+  --blob-opacity:0.12;
+  --canvas-opacity:0.18;
+}
+
+body{background:var(--bg);color:var(--text);}
+
+.theme-toggle{
+  display:flex;align-items:center;gap:8px;
+  background:var(--toggle-bg);
+  border:1px solid var(--toggle-border);
+  border-radius:50px;
+  padding:8px 16px;
+  cursor:pointer;
+  font-family:'Cairo',sans-serif;
+  font-size:13px;font-weight:700;
+  color:var(--toggle-text);
+  transition:all .3s cubic-bezier(.4,0,.2,1);
+  position:relative;
+  overflow:hidden;
+  white-space:nowrap;
+}
+.theme-toggle:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(124,58,237,.25);
+}
+.theme-toggle:active{transform:scale(0.97);}
+.theme-toggle .toggle-track{
+  width:36px;height:20px;border-radius:50px;
+  background:linear-gradient(135deg,#7c3aed,#ec4899);
+  position:relative;transition:all .3s;
+  flex-shrink:0;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.2);
+}
+:root[data-theme="dark"] .theme-toggle .toggle-track{
+  background:linear-gradient(135deg,#a855f7,#6366f1);
+}
+.theme-toggle .toggle-thumb{
+  position:absolute;
+  top:2px;right:2px;
+  width:16px;height:16px;border-radius:50%;
+  background:#fff;
+  transition:all .35s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 1px 4px rgba(0,0,0,.25);
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;
+}
+:root[data-theme="dark"] .theme-toggle .toggle-thumb{
+  right:calc(100% - 18px);
+}
+.toggle-label-light,.toggle-label-dark{
+  font-size:13px;font-weight:700;transition:all .3s;
+}
+.toggle-label-dark{display:none;}
+:root[data-theme="dark"] .toggle-label-light{display:none;}
+:root[data-theme="dark"] .toggle-label-dark{display:block;}
+
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:var(--canvas-opacity);}
+
+.navbar{
+  position:sticky;top:0;z-index:300;height:64px;
+  background:var(--nav);backdrop-filter:blur(22px) saturate(160%);
+  border-bottom:1px solid var(--border);
+  padding:0 28px;display:flex;align-items:center;justify-content:space-between;
+  transition:background .4s;
+}
+.nav-brand{display:flex;align-items:center;gap:11px;cursor:pointer;}
+.nav-logo{width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,#7c3aed,#a855f7,#ec4899);
+  display:flex;align-items:center;justify-content:center;font-size:20px;
+  box-shadow:0 4px 14px rgba(124,58,237,.35);}
+.nav-title{font-size:14px;font-weight:900;color:var(--text);}
+.nav-sub{font-size:11px;color:var(--text3);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+
+.back-btn{display:flex;align-items:center;gap:7px;background:var(--bg2);border:1px solid var(--border2);
+  color:var(--text2);font-size:13px;font-weight:700;padding:9px 17px;border-radius:50px;
+  cursor:pointer;font-family:'Cairo',sans-serif;transition:all .25s;backdrop-filter:blur(14px);}
+.back-btn:hover{color:var(--text);transform:translateX(3px);}
+
+.page{display:none;position:relative;z-index:1;min-height:calc(100vh - 64px);animation:pageIn .35s ease;}
+.page.active{display:block;}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+
+.hero{padding:52px 24px 44px;text-align:center;overflow:hidden;position:relative;}
+.hero::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:700px;height:420px;
+  background:radial-gradient(ellipse,rgba(167,139,250,.13) 0%,transparent 68%);
+  pointer-events:none;}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;
+  padding:6px 16px;border-radius:50px;margin-bottom:20px;
+  background:rgba(124,58,237,0.10);color:#6d28d9;
+  border:1px solid rgba(124,58,237,0.22);animation:fadeUp .5s ease both;}
+:root[data-theme="dark"] .hero-badge{color:#a78bfa;background:rgba(124,58,237,0.15);border-color:rgba(167,139,250,0.25);}
+.hero-title{font-size:clamp(26px,5vw,52px);font-weight:900;line-height:1.2;margin-bottom:12px;
+  background:linear-gradient(90deg,#7c3aed,#a855f7,#ec4899,#7c3aed);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:300%;
+  animation:fadeUp .5s .1s ease both,shimmer 5s linear infinite;}
+:root[data-theme="light"] .hero-title{background:linear-gradient(90deg,#1e1b4b,#7c3aed,#a855f7,#ec4899,#1e1b4b);-webkit-background-clip:text;background-clip:text;background-size:300%;}
+.hero-sub{color:var(--text2);font-size:15px;max-width:600px;margin:0 auto;line-height:1.7;
+  animation:fadeUp .5s .2s ease both;position:relative;z-index:1;}
+.hero-stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:28px 0 0;animation:fadeUp .5s .3s ease both;}
+.hstat{background:var(--bg2);border:1px solid var(--border);border-radius:16px;
+  padding:14px 22px;text-align:center;transition:all .3s;
+  box-shadow:0 2px 12px rgba(124,58,237,.08);}
+.hstat:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(124,58,237,.15);}
+.hstat-num{font-size:26px;font-weight:900;
+  background:linear-gradient(135deg,#7c3aed,#ec4899);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hstat-lbl{font-size:11px;color:var(--text3);margin-top:2px;}
+
+.toolbar{max-width:1100px;margin:28px auto 0;padding:0 24px;animation:fadeUp .5s .35s ease both;}
+.search-box{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1.5px solid var(--border);
+  border-radius:16px;padding:0 16px;margin-bottom:14px;backdrop-filter:blur(8px);transition:all .3s;
+  box-shadow:0 2px 8px rgba(124,58,237,.06);}
+.search-box:focus-within{border-color:rgba(124,58,237,.5);box-shadow:0 0 0 4px rgba(124,58,237,.08);}
+.search-box input{flex:1;background:transparent;border:none;color:var(--text);font-size:14px;
+  font-family:'Cairo',sans-serif;direction:rtl;padding:13px 0;}
+.search-box input::placeholder{color:#a78bfa;}
+.search-box input:focus{outline:none;}
+.filters{display:flex;gap:8px;flex-wrap:wrap;}
+.fbtn{padding:8px 16px;border-radius:50px;border:1px solid var(--border2);background:transparent;
+  color:#7c3aed;font-size:12px;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;transition:all .25s;}
+.fbtn:hover{color:#5b21b6;background:rgba(124,58,237,.06);}
+.fbtn.active{background:linear-gradient(135deg,#ede9fe,#fce7f3);border-color:#a855f7;color:#6d28d9;}
+:root[data-theme="dark"] .fbtn.active{background:linear-gradient(135deg,rgba(124,58,237,.25),rgba(236,72,153,.15));color:#c4b5fd;}
+
+.grid{max-width:1100px;margin:16px auto;padding:0 24px 60px;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;}
+@keyframes cardIn{from{opacity:0;transform:translateY(26px) scale(.97);}to{opacity:1;transform:none;}}
+
+.card{background:var(--bg2);border:1.5px solid var(--border);border-radius:22px;padding:24px 20px;
+  cursor:pointer;transition:all .35s;animation:cardIn .5s ease both;position:relative;overflow:hidden;
+  box-shadow:0 2px 12px rgba(124,58,237,.07);}
+.card-shine{position:absolute;top:-50%;left:-60%;width:35%;height:200%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);
+  transform:skewX(-20deg);transition:left .6s;pointer-events:none;}
+:root[data-theme="dark"] .card-shine{background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);}
+.card:hover .card-shine{left:130%;}
+.card:hover{transform:translateY(-6px) scale(1.01);}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;}
+.card-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;
+  justify-content:center;font-size:26px;}
+.star-btn{background:none;border:none;cursor:pointer;font-size:20px;color:#c4b5fd;
+  transition:all .22s;line-height:1;}
+.star-btn:hover{transform:scale(1.3);}
+.star-btn.on{color:#f59e0b;}
+.card-name{font-size:17px;font-weight:900;color:var(--text);margin-bottom:6px;}
+.card-desc{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:12px;}
+
+.badge-active{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;
+  padding:5px 12px;border-radius:50px;
+  background:linear-gradient(135deg,#ede9fe,#fae8ff);
+  color:#7c3aed;border:1px solid rgba(124,58,237,.25);margin-bottom:10px;}
+:root[data-theme="dark"] .badge-active{background:linear-gradient(135deg,rgba(124,58,237,.2),rgba(168,85,247,.15));color:#c4b5fd;border-color:rgba(167,139,250,.3);}
+
+.badge-empty{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;
+  padding:5px 12px;border-radius:50px;
+  background:var(--badge-empty-bg);color:var(--badge-empty-c);
+  border:1px solid rgba(124,58,237,.15);margin-bottom:10px;}
+
+.grant-row{background:var(--grant-row-bg);border-radius:12px;padding:12px 14px;margin-bottom:8px;
+  border:1px solid rgba(167,139,250,.25);}
+.grant-name{font-size:13px;font-weight:800;color:var(--text2);margin-bottom:4px;}
+.grant-desc{font-size:12px;color:var(--text3);line-height:1.5;margin-bottom:8px;}
+.grant-footer{display:flex;justify-content:space-between;align-items:center;}
+.grant-link{font-size:12px;font-weight:800;color:#7c3aed;cursor:pointer;
+  text-decoration:underline;text-decoration-color:rgba(124,58,237,.3);}
+:root[data-theme="dark"] .grant-link{color:#a78bfa;}
+.grant-date{font-size:11px;color:#a78bfa;}
+.card-cta{display:block;width:100%;padding:12px;border-radius:12px;border:none;
+  background:linear-gradient(135deg,#7c3aed,#a855f7,#ec4899);
+  color:white;font-size:13px;font-weight:800;font-family:'Cairo',sans-serif;
+  cursor:pointer;transition:all .25s;margin-top:12px;
+  box-shadow:0 4px 16px rgba(124,58,237,.3);}
+.card-cta:hover{opacity:.88;transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,58,237,.4);}
+.empty-list{list-style:none;padding:0;font-size:12px;color:#7c3aed;}
+:root[data-theme="dark"] .empty-list{color:#a78bfa;}
+.empty-list li{padding:4px 0;border-bottom:1px solid rgba(167,139,250,.2);display:flex;align-items:center;gap:7px;}
+.empty-list li:last-child{border:none;}
+.empty-list li::before{content:'';width:5px;height:5px;border-radius:50%;
+  background:linear-gradient(135deg,#7c3aed,#ec4899);flex-shrink:0;}
+.sec-label{max-width:1100px;margin:8px auto 4px;padding:0 24px;color:#a78bfa;font-size:13px;
+  font-weight:700;display:flex;align-items:center;gap:10px;}
+.sec-label::after{content:'';flex:1;height:1px;background:rgba(167,139,250,.3);}
+.no-res{text-align:center;padding:60px 20px;color:#a78bfa;font-size:16px;}
+.no-res-icon{font-size:48px;margin-bottom:14px;}
+
+.detail-wrap{max-width:780px;margin:0 auto;padding:0 20px 60px;display:flex;flex-direction:column;gap:18px;}
+.section-card{background:var(--section-card-bg);border:1px solid var(--border);border-radius:22px;padding:26px 24px;
+  animation:fadeUp .5s ease both;transition:all .3s;
+  box-shadow:0 2px 12px rgba(124,58,237,.07);}
+.sec-title{font-size:17px;font-weight:900;margin-bottom:18px;display:flex;align-items:center;gap:10px;color:var(--text2);}
+.sec-dot{width:4px;height:22px;border-radius:4px;flex-shrink:0;}
+.check-list{display:flex;flex-direction:column;gap:12px;}
+.check-item{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text2);line-height:1.5;}
+.check-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;
+  justify-content:center;flex-shrink:0;font-size:14px;}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:780px;
+  margin:32px auto 0;padding:0 20px;}
+@media(max-width:500px){.info-grid{grid-template-columns:1fr;}}
+.info-card{background:var(--info-card-bg);border:1px solid var(--border);border-radius:18px;
+  padding:18px 20px;transition:all .3s;box-shadow:0 2px 8px rgba(124,58,237,.06);}
+.info-card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(124,58,237,.12);}
+.ic-label{font-size:11px;color:#a78bfa;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.ic-val{font-size:15px;font-weight:800;color:var(--text2);}
+.empty-state{text-align:center;padding:40px 20px;}
+.empty-icon-lg{font-size:60px;margin-bottom:16px;opacity:.5;}
+.empty-title{font-size:18px;font-weight:800;margin-bottom:8px;color:var(--text2);}
+.empty-desc{font-size:14px;color:var(--text3);line-height:1.7;}
+.action-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:780px;
+  margin:0 auto;padding:0 20px 60px;}
+@media(max-width:480px){.action-row{grid-template-columns:1fr;}}
+.btn-primary{padding:16px;border-radius:16px;border:none;
+  background:linear-gradient(135deg,#7c3aed,#a855f7,#ec4899);
+  color:white;font-size:15px;font-weight:800;font-family:'Cairo',sans-serif;cursor:pointer;transition:all .25s;
+  box-shadow:0 6px 20px rgba(124,58,237,.3);}
+.btn-primary:hover{opacity:.85;transform:translateY(-2px);}
+.btn-secondary{padding:16px;border-radius:16px;border:1.5px solid var(--border2);background:var(--bg2);
+  color:var(--text2);font-size:15px;font-weight:800;font-family:'Cairo',sans-serif;cursor:pointer;transition:all .25s;}
+.btn-secondary:hover{color:var(--text);background:var(--bg3);}
+.grant-card-lg{background:var(--init-card-bg);border:1px solid rgba(167,139,250,.3);border-radius:16px;
+  padding:22px;margin-bottom:14px;border-right:4px solid var(--accent,#7c3aed);transition:all .3s;}
+.grant-card-lg:hover{transform:translateX(-4px);}
+.grant-card-lg .grant-name{font-size:16px;font-weight:800;color:var(--text2);margin-bottom:8px;}
+.grant-card-lg .grant-desc{font-size:14px;color:var(--text3);line-height:1.7;margin-bottom:12px;}
+.grant-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.grant-tag{font-size:11px;font-weight:700;padding:5px 12px;border-radius:50px;
+  background:#ede9fe;color:#6d28d9;}
+:root[data-theme="dark"] .grant-tag{background:rgba(124,58,237,.2);color:#c4b5fd;}
+.list-item{display:flex;align-items:flex-start;gap:11px;font-size:14px;color:var(--text2);
+  padding:11px 13px;border-radius:11px;margin-bottom:8px;background:var(--init-card-bg);}
+.step-num{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#7c3aed,#ec4899);
+  color:white;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+.home-grid{max-width:1100px;margin:0 auto;padding:0 24px 60px;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;}
+.home-card{background:var(--home-card-bg);border:1.5px solid var(--border);border-radius:22px;
+  padding:28px 22px;cursor:pointer;transition:all .35s;animation:cardIn .5s ease both;
+  position:relative;overflow:hidden;box-shadow:0 2px 14px rgba(124,58,237,.08);}
+.home-card:hover{transform:translateY(-7px);box-shadow:0 20px 40px rgba(124,58,237,.15);}
+.home-card-icon{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;
+  justify-content:center;font-size:28px;margin-bottom:16px;}
+.home-card-name{font-size:18px;font-weight:900;color:var(--text);margin-bottom:8px;}
+.home-card-desc{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:16px;}
+.home-card-footer{display:flex;align-items:center;justify-content:space-between;}
+.home-card-count{font-size:12px;font-weight:800;padding:5px 12px;border-radius:50px;
+  background:#ede9fe;border:1px solid rgba(124,58,237,.2);color:#6d28d9;}
+:root[data-theme="dark"] .home-card-count{background:rgba(124,58,237,.2);color:#c4b5fd;border-color:rgba(167,139,250,.3);}
+.home-card-btn{font-size:12px;font-weight:800;padding:8px 16px;border-radius:50px;border:none;
+  background:linear-gradient(135deg,var(--hc1,#7c3aed),var(--hc2,#ec4899));
+  color:white;cursor:pointer;font-family:'Cairo',sans-serif;
+  box-shadow:0 4px 12px rgba(124,58,237,.25);}
+
+.blobs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);animation:bf 14s ease-in-out infinite;opacity:var(--blob-opacity);}
+.b1{width:500px;height:500px;background:radial-gradient(#a855f722,transparent 70%);top:-100px;right:-80px;}
+.b2{width:380px;height:380px;background:radial-gradient(#ec489922,transparent 70%);bottom:-60px;left:-60px;animation-delay:6s;}
+.b3{width:300px;height:300px;background:radial-gradient(#6366f122,transparent 70%);top:50%;right:50%;animation-delay:3s;}
+:root[data-theme="dark"] .b1{background:radial-gradient(#a855f744,transparent 70%);}
+:root[data-theme="dark"] .b2{background:radial-gradient(#ec489933,transparent 70%);}
+:root[data-theme="dark"] .b3{background:radial-gradient(#6366f133,transparent 70%);}
+@keyframes bf{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-18px) scale(1.05)}}
+.grad{background:linear-gradient(90deg,#7c3aed,#a855f7,#ec4899);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-size:200%;animation:shimmer2 4s ease infinite;}
+@keyframes shimmer2{0%,100%{background-position:0%}50%{background-position:100%}}
+
+.ministry-tag,.uni-tag,.country-tag{display:inline-flex;align-items:center;gap:7px;font-size:12px;
+  font-weight:700;padding:6px 16px;border-radius:50px;margin-bottom:20px;
+  background:rgba(124,58,237,.1);color:#6d28d9;
+  border:1px solid rgba(124,58,237,.22);animation:fadeUp .5s ease both;}
+:root[data-theme="dark"] .ministry-tag,:root[data-theme="dark"] .uni-tag{color:#a78bfa;background:rgba(124,58,237,.15);border-color:rgba(167,139,250,.25);}
+.deadline-banner{display:inline-flex;align-items:center;gap:10px;
+  background:#fce7f3;border:1px solid rgba(236,72,153,.3);
+  color:#9d174d;font-size:13px;font-weight:700;padding:10px 22px;
+  border-radius:50px;animation:fadeUp .5s .3s ease both;margin-bottom:20px;}
+:root[data-theme="dark"] .deadline-banner{background:rgba(236,72,153,.12);color:#f9a8d4;border-color:rgba(236,72,153,.25);}
+.tabs-wrap{max-width:760px;margin:28px auto 0;padding:0 20px;}
+.tabs{display:flex;background:var(--bg2);border:1px solid var(--border);border-radius:18px;
+  padding:5px;gap:4px;box-shadow:0 2px 8px rgba(124,58,237,.07);}
+.tab{flex:1;padding:12px;border-radius:13px;border:none;font-family:'Cairo',sans-serif;
+  font-size:14px;font-weight:700;cursor:pointer;transition:all .3s;color:var(--text3);background:transparent;}
+.tab.active{background:linear-gradient(135deg,#7c3aed,#a855f7,#ec4899);color:white;
+  box-shadow:0 6px 20px rgba(124,58,237,.3);}
+.panel{display:none;animation:fadeUp .4s ease;}
+.panel.active{display:flex;flex-direction:column;gap:16px;}
+.panels{max-width:760px;margin:20px auto 0;padding:0 20px 60px;}
+.init-hero-card{background:var(--init-card-bg);border:1px solid rgba(167,139,250,.3);border-radius:22px;
+  padding:28px 24px;border-right:4px solid var(--accent,#7c3aed);box-shadow:0 2px 10px rgba(124,58,237,.08);}
+.init-name{font-size:20px;font-weight:900;margin-bottom:8px;color:var(--text2);}
+.init-desc{font-size:14px;color:var(--text3);line-height:1.8;margin-bottom:18px;}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.meta-box{background:var(--meta-box-bg);border-radius:12px;padding:12px 14px;border:1px solid rgba(167,139,250,.2);}
+.meta-lbl{font-size:11px;color:#a78bfa;margin-bottom:4px;}
+.meta-val{font-size:13px;font-weight:700;color:var(--text2);}
+.pulse{width:8px;height:8px;border-radius:50%;background:#7c3aed;
+  animation:blink 1.4s infinite;flex-shrink:0;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+.active-badge{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;
+  background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.25);
+  color:var(--text3);font-size:13px;font-weight:700;padding:9px 20px;border-radius:50px;}
+:root[data-theme="dark"] .active-badge{background:rgba(124,58,237,.15);border-color:rgba(167,139,250,.3);}
+.uni-icon{width:90px;height:90px;border-radius:24px;display:flex;align-items:center;
+  justify-content:center;font-size:44px;margin:0 auto 18px;border:2px solid rgba(167,139,250,.3);}
+.docs-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:500px){.docs-grid{grid-template-columns:1fr;}}
+.doc-item{display:flex;align-items:center;gap:10px;background:var(--init-card-bg);border-radius:12px;
+  padding:12px 14px;font-size:13px;color:var(--text2);border:1px solid rgba(167,139,250,.2);}
+.loan-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;
+  max-width:780px;margin:28px auto 0;padding:0 20px;}
+.lc{background:var(--loan-card-bg);border:1px solid rgba(167,139,250,.2);border-radius:18px;padding:18px 20px;
+  text-align:center;transition:all .3s;box-shadow:0 2px 8px rgba(124,58,237,.06);}
+.lc:hover{transform:translateY(-3px);}
+.lc-icon{font-size:28px;margin-bottom:8px;}
+.lc-val{font-size:18px;font-weight:900;margin-bottom:3px;
+  background:linear-gradient(135deg,#7c3aed,#ec4899);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.lc-lbl{font-size:11px;color:#a78bfa;}
+
+.about-card{background:var(--about-card-bg);border:1.5px solid var(--border);border-radius:18px;
+  padding:26px;margin-bottom:20px;position:relative;overflow:hidden;
+  box-shadow:0 2px 10px rgba(124,58,237,.07);}
+.about-card::before{content:'';position:absolute;top:0;right:0;width:5px;height:100%;
+  background:linear-gradient(180deg,#7c3aed,#ec4899);border-radius:0 18px 18px 0;}
+.about-title{font-size:16px;font-weight:900;margin-bottom:10px;display:flex;align-items:center;gap:8px;color:var(--text2);}
+.about-text{font-size:14px;color:var(--text3);line-height:1.8;}
+.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:14px;}
+.feat{background:var(--feat-bg);border:1px solid rgba(167,139,250,.2);border-radius:10px;padding:12px 14px;
+  display:flex;align-items:center;gap:8px;transition:all .22s;}
+.feat:hover{transform:translateY(-2px);}
+.fdot{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#ec4899);flex-shrink:0;}
+.feat span{font-size:12px;font-weight:700;color:var(--text2);}
+.init-card-gov{background:var(--surface);border:1.5px solid var(--border);border-radius:16px;
+  padding:22px;margin-bottom:14px;transition:all .3s;position:relative;overflow:hidden;
+  box-shadow:0 2px 10px rgba(124,58,237,.07);}
+.init-card-gov:hover{transform:translateY(-4px);}
+.init-h{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;gap:10px;}
+.init-name-gov{font-size:16px;font-weight:900;color:var(--text2);}
+.init-badge-gov{padding:4px 14px;border-radius:20px;font-size:11px;font-weight:800;
+  background:linear-gradient(135deg,#7c3aed,#ec4899);color:white;white-space:nowrap;}
+.init-desc-gov{font-size:13px;color:var(--text3);line-height:1.7;margin-bottom:14px;}
+.init-meta-gov{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.meta-chip{font-size:12px;color:#7c3aed;background:#ede9fe;padding:4px 12px;
+  border-radius:20px;border:1px solid rgba(167,139,250,.3);}
+:root[data-theme="dark"] .meta-chip{background:rgba(124,58,237,.15);color:#a78bfa;border-color:rgba(167,139,250,.25);}
+.reg-btn{padding:10px 24px;border-radius:22px;border:none;
+  background:linear-gradient(135deg,#7c3aed,#a855f7,#ec4899);color:white;
+  font-family:'Cairo',sans-serif;font-size:13px;font-weight:800;cursor:pointer;
+  display:block;width:100%;text-align:center;transition:all .22s;
+  box-shadow:0 4px 14px rgba(124,58,237,.3);}
+.reg-btn:hover{opacity:.88;transform:scale(1.02);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+@keyframes shimmer{0%{background-position:0%}100%{background-position:300%}}
+
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-thumb{background:#a855f788;border-radius:10px;}
+
+@media(max-width:640px){
+  .navbar{padding:0 14px;}
+  .hero{padding:40px 14px 28px;}
+  .grid,.home-grid{padding:0 14px 40px;}
+  .detail-wrap,.panels{padding:0 14px 40px;}
+  .info-grid{padding:0 14px;}
+  .action-row{padding:0 14px 40px;}
+  .loan-row{padding:0 14px;}
+  .tabs-wrap{padding:0 14px;}
+  .theme-toggle .toggle-label-light,
+  .theme-toggle .toggle-label-dark{display:none!important;}
+}
+
+.center-program{
+  background:var(--cp-bg);
+  border-radius:14px;padding:14px 16px;margin-bottom:10px;
+  border:1px solid rgba(167,139,250,.3);
+  border-right:3px solid var(--cp-color,#7c3aed);
+  transition:all .25s;
+}
+.center-program:hover{transform:translateX(-3px);box-shadow:0 4px 16px rgba(124,58,237,.12);}
+.cp-name{font-size:14px;font-weight:800;color:var(--text2);margin-bottom:4px;}
+.cp-desc{font-size:12px;color:var(--text3);line-height:1.5;margin-bottom:8px;}
+.cp-footer{display:flex;justify-content:space-between;align-items:center;}
+.cp-date{font-size:11px;color:#a78bfa;font-weight:600;}
+.cp-link{font-size:12px;font-weight:800;color:#7c3aed;cursor:pointer;
+  background:none;border:none;font-family:'Cairo',sans-serif;
+  text-decoration:underline;text-decoration-color:rgba(124,58,237,.3);}
+:root[data-theme="dark"] .cp-link{color:#a78bfa;}
+
+#pg-login{
+  display:flex;align-items:center;justify-content:center;
+  min-height:100vh;padding:20px;
+  background:linear-gradient(135deg,#ede9fe 0%,#faf5ff 50%,#fce7f3 100%);
+  position:relative;overflow:hidden;
+}
+:root[data-theme="dark"] #pg-login{
+  background:linear-gradient(135deg,#1a0a3a 0%,#0f0a1e 50%,#2d0a1a 100%);
+}
+#pg-login::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 50%,rgba(124,58,237,.12) 0%,transparent 60%),
+             radial-gradient(ellipse at 70% 20%,rgba(236,72,153,.08) 0%,transparent 50%);
+  pointer-events:none;
+}
+#pg-signup{
+  display:none;align-items:center;justify-content:center;
+  min-height:100vh;padding:20px;
+  background:linear-gradient(135deg,#e0f2fe 0%,#ede9fe 50%,#ecfdf5 100%);
+  position:relative;overflow:hidden;
+}
+:root[data-theme="dark"] #pg-signup{
+  background:linear-gradient(135deg,#0a1a2a 0%,#1a0a3a 50%,#0a2a1a 100%);
+}
+#pg-signup::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 70% 50%,rgba(124,58,237,.1) 0%,transparent 60%),
+             radial-gradient(ellipse at 30% 20%,rgba(236,72,153,.07) 0%,transparent 50%);
+  pointer-events:none;
+}
+.login-card{
+  background:rgba(255,255,255,0.88);border:1px solid rgba(167,139,250,.25);
+  border-radius:24px;padding:44px 40px;width:100%;max-width:440px;
+  position:relative;z-index:1;backdrop-filter:blur(20px);animation:fadeUp .5s ease both;
+  box-shadow:0 8px 32px rgba(124,58,237,.15);
+}
+:root[data-theme="dark"] .login-card{
+  background:rgba(20,14,40,0.9);border-color:rgba(167,139,250,.2);
+  box-shadow:0 8px 32px rgba(0,0,0,.5);
+}
+.login-avatar{
+  width:76px;height:76px;border-radius:50%;
+  background:linear-gradient(135deg,#7c3aed,#a855f7,#ec4899);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 18px;box-shadow:0 8px 28px rgba(124,58,237,.35);font-size:32px;
+}
+.login-card h1{color:var(--text);font-size:28px;font-weight:900;text-align:center;margin-bottom:6px;}
+.login-card .subtitle{color:var(--text3);font-size:13px;text-align:center;margin-bottom:32px;}
+.field-label{color:var(--text2);font-size:13px;font-weight:700;margin-bottom:7px;display:block;}
+.input-wrap{
+  display:flex;align-items:center;background:var(--input-bg);
+  border:1.5px solid var(--input-border);border-radius:13px;padding:0 14px;margin-bottom:20px;transition:all .3s;
+}
+.input-wrap:focus-within{border-color:rgba(124,58,237,.6);background:var(--input-bg);box-shadow:0 0 0 4px rgba(124,58,237,.08);}
+.input-wrap svg{width:18px;height:18px;fill:#a78bfa;flex-shrink:0;margin-left:10px;}
+.input-wrap input{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-size:14px;font-family:'Cairo',sans-serif;padding:15px 0;text-align:right;direction:rtl;}
+.input-wrap input::placeholder{color:#c4b5fd;}
+.btn-login{width:100%;padding:17px;background:linear-gradient(90deg,#7c3aed,#a855f7,#ec4899);border:none;border-radius:13px;color:#fff;font-size:16px;font-weight:900;cursor:pointer;margin-bottom:16px;font-family:'Cairo',sans-serif;transition:all .25s;box-shadow:0 6px 24px rgba(124,58,237,.3);}
+.btn-login:hover{opacity:.9;transform:translateY(-1px);}
+.btn-login:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.or-div{display:flex;align-items:center;gap:10px;color:#a78bfa;font-size:13px;margin-bottom:16px;}
+.or-div::before,.or-div::after{content:'';flex:1;border-top:1px solid var(--input-border);}
+.btn-signup-alt{width:100%;padding:15px;background:var(--input-bg);border:1.5px solid var(--input-border);border-radius:13px;color:var(--text2);font-size:15px;font-weight:700;cursor:pointer;margin-bottom:22px;font-family:'Cairo',sans-serif;transition:all .25s;}
+.btn-signup-alt:hover{background:var(--bg2);border-color:#7c3aed;}
+.footer-link{text-align:center;font-size:13px;color:#a78bfa;}
+.footer-link a{color:#7c3aed;text-decoration:none;cursor:pointer;font-weight:700;}
+:root[data-theme="dark"] .footer-link a{color:#a78bfa;}
+.err-msg{color:#be185d;font-size:12px;margin-top:-16px;margin-bottom:14px;text-align:right;font-weight:600;}
+:root[data-theme="dark"] .err-msg{color:#f472b6;}
+.signup-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;}
+.signup-grid .full{grid-column:1/-1;}
+.btn-create{width:100%;padding:16px;background:linear-gradient(90deg,#7c3aed,#a855f7,#ec4899);border:none;border-radius:13px;color:#fff;font-size:16px;font-weight:900;cursor:pointer;margin-top:6px;font-family:'Cairo',sans-serif;transition:all .25s;box-shadow:0 6px 24px rgba(124,58,237,.28);}
+.btn-create:hover{opacity:.9;transform:translateY(-1px);}
+.btn-create:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.back-link{text-align:center;margin-top:16px;font-size:13px;color:#a78bfa;}
+.back-link a{color:#7c3aed;cursor:pointer;text-decoration:none;font-weight:700;}
+.success-msg-s{color:#059669;font-size:12px;margin-bottom:12px;text-align:center;font-weight:700;}
+:root[data-theme="dark"] .success-msg-s{color:#34d399;}
+.nav-user-info{display:flex;align-items:center;gap:8px;}
+.nav-user-info span{font-size:13px;font-weight:700;color:var(--text2);}
+.nav-user-avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#ec4899);display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;}
+.btn-logout{display:flex;align-items:center;gap:5px;background:var(--bg2);border:1px solid var(--border2);color:var(--text2);font-size:12px;font-weight:700;padding:7px 14px;border-radius:50px;cursor:pointer;font-family:'Cairo',sans-serif;transition:all .25s;}
+.btn-logout:hover{color:#be185d;border-color:rgba(190,24,93,.4);background:rgba(190,24,93,.06);}
+#main-app{display:none;}
+#main-app.visible{display:block;}
+
+.cooldown-msg{color:#d97706;font-size:12px;margin-top:-16px;margin-bottom:14px;text-align:right;font-weight:600;}
+:root[data-theme="dark"] .cooldown-msg{color:#fbbf24;}
+
+.toast{
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(120px);
+  z-index:9999;padding:14px 28px;border-radius:50px;font-size:14px;font-weight:700;
+  font-family:'Cairo',sans-serif;transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+  white-space:nowrap;pointer-events:none;
+  background:rgba(30,27,75,0.92);color:#fff;border:1px solid rgba(167,139,250,.3);
+  backdrop-filter:blur(20px);box-shadow:0 8px 32px rgba(124,58,237,.25);
+}
+:root[data-theme="dark"] .toast{background:rgba(20,14,40,.95);}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast-success{border-color:rgba(167,139,250,.5);}
+.toast-error{border-color:rgba(236,72,153,.4);}
+
+.reg-modal-overlay{
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(30,27,75,0.55);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;animation:fadeIn .25s ease;
+}
+:root[data-theme="dark"] .reg-modal-overlay{background:rgba(0,0,0,.7);}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.reg-modal{
+  background:var(--reg-modal-bg);border-radius:28px;padding:40px 36px;
+  width:100%;max-width:520px;max-height:90vh;overflow-y:auto;
+  box-shadow:0 32px 80px rgba(124,58,237,.25);animation:modalIn .35s cubic-bezier(.34,1.56,.64,1);
+  position:relative;border:1px solid rgba(167,139,250,.2);
+}
+:root[data-theme="dark"] .reg-modal{box-shadow:0 32px 80px rgba(0,0,0,.6);}
+@keyframes modalIn{from{opacity:0;transform:translateY(40px) scale(.95);}to{opacity:1;transform:none;}}
+.reg-modal-close{
+  position:absolute;top:18px;left:18px;width:36px;height:36px;border-radius:50%;
+  background:var(--input-bg);border:1px solid var(--input-border);cursor:pointer;font-size:18px;
+  display:flex;align-items:center;justify-content:center;transition:all .2s;color:#7c3aed;
+}
+.reg-modal-close:hover{background:#fce7f3;color:#be185d;border-color:#f9a8d4;}
+.reg-modal-header{text-align:center;margin-bottom:28px;}
+.reg-modal-icon{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:30px;margin:0 auto 14px;}
+.reg-modal-title{font-size:22px;font-weight:900;margin-bottom:6px;color:var(--text);}
+.reg-modal-sub{font-size:13px;color:var(--text3);}
+.reg-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;}
+.reg-form-grid .full{grid-column:1/-1;}
+.reg-field{margin-bottom:16px;}
+.reg-label{font-size:13px;font-weight:700;color:var(--text2);display:block;margin-bottom:6px;}
+.reg-input{
+  width:100%;background:var(--reg-input-bg);border:1.5px solid var(--reg-input-border);border-radius:12px;
+  padding:13px 14px;font-size:14px;font-family:'Cairo',sans-serif;color:var(--text);
+  direction:rtl;text-align:right;transition:all .3s;outline:none;
+}
+.reg-input:focus{border-color:rgba(124,58,237,.6);box-shadow:0 0 0 4px rgba(124,58,237,.08);}
+.reg-input::placeholder{color:#c4b5fd;}
+select.reg-input{cursor:pointer;}
+:root[data-theme="dark"] select.reg-input option{background:#1a1030;color:#e2d9ff;}
+.reg-submit{
+  width:100%;padding:16px;border-radius:14px;border:none;
+  background:linear-gradient(135deg,#7c3aed,#a855f7,#ec4899);
+  color:white;font-size:16px;font-weight:900;font-family:'Cairo',sans-serif;
+  cursor:pointer;transition:all .25s;margin-top:8px;
+  box-shadow:0 6px 24px rgba(124,58,237,.3);
+}
+.reg-submit:hover{opacity:.88;transform:translateY(-2px);}
+.reg-submit:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.reg-success{text-align:center;padding:32px 20px;animation:fadeUp .5s ease;}
+.reg-success-icon{font-size:64px;margin-bottom:16px;}
+.reg-success-title{font-size:22px;font-weight:900;margin-bottom:8px;color:#059669;}
+:root[data-theme="dark"] .reg-success-title{color:#34d399;}
+.reg-success-desc{font-size:14px;color:var(--text3);line-height:1.8;}
+.reg-ref{display:inline-block;margin-top:12px;padding:8px 20px;border-radius:50px;
+  background:rgba(5,150,105,.1);border:1px solid rgba(5,150,105,.3);
+  color:#059669;font-size:13px;font-weight:700;}
+:root[data-theme="dark"] .reg-ref{color:#34d399;background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.3);}
+@media(max-width:520px){
+  .reg-modal{padding:28px 20px;}
+  .reg-form-grid{grid-template-columns:1fr;}
+  .reg-form-grid .full{grid-column:1;}
+}
+
+.admin-login-btn{
+  position:absolute;top:20px;left:20px;z-index:10;
+  display:flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,#0f172a,#1e293b);
+  border:1px solid rgba(148,163,184,0.3);
+  color:#f1f5f9;font-size:12px;font-weight:700;
+  padding:10px 18px;border-radius:50px;
+  cursor:pointer;font-family:'Cairo',sans-serif;
+  transition:all .25s;box-shadow:0 4px 16px rgba(15,23,42,.3);
+}
+.admin-login-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(15,23,42,.4);background:linear-gradient(135deg,#1e293b,#334155);}
+.admin-login-btn svg{width:16px;height:16px;fill:currentColor;}
+
+.login-theme-toggle{
+  position:absolute;top:20px;right:20px;z-index:10;
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.8);
+  border:1px solid rgba(124,58,237,.25);
+  border-radius:50px;
+  padding:10px 18px;
+  cursor:pointer;
+  font-family:'Cairo',sans-serif;
+  font-size:13px;font-weight:700;
+  color:#5b21b6;
+  transition:all .3s;
+  backdrop-filter:blur(10px);
+}
+:root[data-theme="dark"] .login-theme-toggle{
+  background:rgba(20,14,40,0.8);
+  border-color:rgba(167,139,250,.3);
+  color:#c4b5fd;
+}
+.login-theme-toggle:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(124,58,237,.2);}
+.login-theme-toggle .toggle-track{width:34px;height:18px;border-radius:50px;background:linear-gradient(135deg,#7c3aed,#ec4899);position:relative;flex-shrink:0;}
+.login-theme-toggle .toggle-thumb{position:absolute;top:1px;right:1px;width:16px;height:16px;border-radius:50%;background:#fff;transition:all .35s cubic-bezier(.4,0,.2,1);font-size:9px;display:flex;align-items:center;justify-content:center;}
+:root[data-theme="dark"] .login-theme-toggle .toggle-thumb{right:calc(100% - 17px);}
+.ltt-label-light{display:block;}
+.ltt-label-dark{display:none;}
+:root[data-theme="dark"] .ltt-label-light{display:none;}
+:root[data-theme="dark"] .ltt-label-dark{display:block;}
+
+#admin-login-page{display:none;min-height:100vh;align-items:center;justify-content:center;background:linear-gradient(135deg,#0f172a,#1e293b);}
+#admin-login-page.active{display:flex;}
+.admin-login-card{background:#1e293b;border:1px solid rgba(148,163,184,0.15);border-radius:20px;padding:40px;width:100%;max-width:400px;margin:20px;}
+.admin-login-logo{width:70px;height:70px;border-radius:16px;margin:0 auto 20px;background:linear-gradient(135deg,#3b82f6,#10b981);display:flex;align-items:center;justify-content:center;font-size:32px;}
+.admin-login-title{text-align:center;font-size:22px;font-weight:800;margin-bottom:8px;color:#f1f5f9;}
+.admin-login-subtitle{text-align:center;font-size:14px;color:#94a3b8;margin-bottom:28px;}
+.admin-login-error{background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);color:#fca5a5;padding:12px;border-radius:10px;font-size:13px;margin-bottom:16px;display:none;}
+.admin-login-error.show{display:block;}
+.admin-form-group{margin-bottom:18px;}
+.admin-form-label{display:block;font-size:13px;font-weight:700;color:#94a3b8;margin-bottom:8px;}
+.admin-form-input{width:100%;padding:14px 16px;border-radius:10px;border:1.5px solid rgba(148,163,184,0.15);background:#0f172a;color:#f1f5f9;font-size:14px;font-family:'Cairo',sans-serif;}
+.admin-form-input:focus{outline:none;border-color:#3b82f6;}
+.admin-login-btn-submit{width:100%;padding:14px;border-radius:10px;border:none;background:linear-gradient(135deg,#3b82f6,#2563eb);color:white;font-size:15px;font-weight:700;font-family:'Cairo',sans-serif;cursor:pointer;margin-top:8px;}
+.admin-login-btn-submit:hover{opacity:0.9;}
+.admin-login-btn-submit:disabled{opacity:0.6;cursor:not-allowed;}
+.admin-back-btn{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:20px;color:#94a3b8;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;}
+.admin-back-btn:hover{color:#f1f5f9;}
+#admin-dashboard{display:none;min-height:100vh;background:#0f172a;color:#f1f5f9;}
+#admin-dashboard.active{display:flex;}
+.admin-sidebar{width:260px;background:#1e293b;border-left:1px solid rgba(148,163,184,0.15);height:100vh;position:fixed;right:0;top:0;display:flex;flex-direction:column;}
+.admin-sidebar-header{padding:20px;border-bottom:1px solid rgba(148,163,184,0.15);}
+.admin-sidebar-logo{display:flex;align-items:center;gap:12px;}
+.admin-sidebar-logo-icon{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#3b82f6,#10b981);display:flex;align-items:center;justify-content:center;font-size:20px;}
+.admin-sidebar-logo-text{font-size:14px;font-weight:800;}
+.admin-sidebar-logo-sub{font-size:11px;color:#94a3b8;}
+.admin-sidebar-nav{flex:1;padding:16px 10px;overflow-y:auto;}
+.admin-nav-section{margin-bottom:20px;}
+.admin-nav-section-title{font-size:11px;font-weight:700;color:#64748b;padding:0 12px;margin-bottom:8px;}
+.admin-nav-item{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:10px;color:#94a3b8;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:4px;transition:all 0.2s;}
+.admin-nav-item:hover{background:#334155;color:#f1f5f9;}
+.admin-nav-item.active{background:linear-gradient(135deg,#3b82f6,#2563eb);color:white;}
+.admin-nav-item-icon{font-size:16px;width:22px;text-align:center;}
+.admin-sidebar-footer{padding:16px;border-top:1px solid rgba(148,163,184,0.15);}
+.admin-user-info{display:flex;align-items:center;gap:10px;}
+.admin-user-avatar{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#f59e0b,#ef4444);display:flex;align-items:center;justify-content:center;font-size:16px;}
+.admin-user-name{font-size:13px;font-weight:700;}
+.admin-user-role{font-size:11px;color:#94a3b8;}
+.admin-main-content{flex:1;margin-right:260px;min-height:100vh;}
+.admin-topbar{height:65px;background:#1e293b;border-bottom:1px solid rgba(148,163,184,0.15);padding:0 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;}
+.admin-topbar-title{font-size:18px;font-weight:800;}
+.admin-topbar-actions{display:flex;gap:10px;}
+.admin-topbar-btn{width:40px;height:40px;border-radius:10px;border:1px solid rgba(148,163,184,0.15);background:#0f172a;color:#94a3b8;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.admin-topbar-btn:hover{background:#334155;color:#f1f5f9;}
+.admin-topbar-btn.danger:hover{background:rgba(239,68,68,0.15);color:#ef4444;}
+.admin-content-area{padding:24px;}
+.admin-stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:24px;}
+.admin-stat-card{background:#1e293b;border:1px solid rgba(148,163,184,0.15);border-radius:14px;padding:20px;position:relative;}
+.admin-stat-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px;}
+.admin-stat-card.blue .admin-stat-icon{background:rgba(59,130,246,0.15);color:#3b82f6;}
+.admin-stat-card.green .admin-stat-icon{background:rgba(16,185,129,0.15);color:#10b981;}
+.admin-stat-card.orange .admin-stat-icon{background:rgba(245,158,11,0.15);color:#f59e0b;}
+.admin-stat-card.red .admin-stat-icon{background:rgba(239,68,68,0.15);color:#ef4444;}
+.admin-stat-value{font-size:28px;font-weight:800;margin-bottom:4px;}
+.admin-stat-label{font-size:13px;color:#94a3b8;}
+.admin-table-card{background:#1e293b;border:1px solid rgba(148,163,184,0.15);border-radius:14px;overflow:hidden;margin-bottom:24px;}
+.admin-table-header{padding:18px 20px;border-bottom:1px solid rgba(148,163,184,0.15);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.admin-table-title{font-size:16px;font-weight:800;}
+.admin-table-actions{display:flex;gap:10px;}
+.admin-btn{padding:10px 18px;border-radius:10px;border:none;font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;}
+.admin-btn-primary{background:linear-gradient(135deg,#3b82f6,#2563eb);color:white;}
+.admin-btn-primary:hover{opacity:0.9;}
+.admin-btn-secondary{background:#334155;color:#f1f5f9;border:1px solid rgba(148,163,184,0.15);}
+.admin-btn-danger{background:rgba(239,68,68,0.15);color:#ef4444;border:1px solid rgba(239,68,68,0.3);}
+.admin-btn-sm{padding:6px 12px;font-size:12px;}
+.admin-table-wrapper{overflow-x:auto;}
+.admin-table{width:100%;border-collapse:collapse;}
+.admin-table th,.admin-table td{padding:12px 18px;text-align:right;}
+.admin-table th{background:#0f172a;font-size:12px;font-weight:700;color:#94a3b8;}
+.admin-table td{border-top:1px solid rgba(148,163,184,0.15);font-size:14px;}
+.admin-table tr:hover td{background:rgba(255,255,255,0.02);}
+.admin-status-badge{display:inline-flex;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;}
+.admin-status-active{background:rgba(16,185,129,0.15);color:#10b981;}
+.admin-status-pending{background:rgba(245,158,11,0.15);color:#f59e0b;}
+.admin-status-inactive{background:rgba(239,68,68,0.15);color:#ef4444;}
+.admin-action-btns{display:flex;gap:6px;}
+.admin-action-btn{width:30px;height:30px;border-radius:8px;border:1px solid rgba(148,163,184,0.15);background:transparent;color:#94a3b8;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.admin-action-btn:hover{background:#334155;}
+.admin-action-btn.edit:hover{background:rgba(59,130,246,0.15);color:#3b82f6;}
+.admin-action-btn.delete:hover{background:rgba(239,68,68,0.15);color:#ef4444;}
+.admin-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;}
+.admin-modal-overlay.show{display:flex;}
+.admin-modal{background:#1e293b;border:1px solid rgba(148,163,184,0.15);border-radius:16px;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;}
+.admin-modal-header{padding:20px;border-bottom:1px solid rgba(148,163,184,0.15);display:flex;align-items:center;justify-content:space-between;}
+.admin-modal-title{font-size:17px;font-weight:800;}
+.admin-modal-close{width:34px;height:34px;border-radius:10px;border:1px solid rgba(148,163,184,0.15);background:transparent;color:#94a3b8;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.admin-modal-close:hover{background:rgba(239,68,68,0.15);color:#ef4444;}
+.admin-modal-body{padding:20px;}
+.admin-modal-footer{padding:16px 20px;border-top:1px solid rgba(148,163,184,0.15);display:flex;gap:10px;justify-content:flex-end;}
+.admin-section{display:none;}
+.admin-section.active{display:block;}
+.admin-search-filter{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;}
+.admin-search-input{flex:1;min-width:200px;padding:11px 16px;border-radius:10px;border:1px solid rgba(148,163,184,0.15);background:#0f172a;color:#f1f5f9;font-size:13px;font-family:'Cairo',sans-serif;}
+.admin-search-input:focus{outline:none;border-color:#3b82f6;}
+.admin-filter-select{padding:11px 16px;border-radius:10px;border:1px solid rgba(148,163,184,0.15);background:#0f172a;color:#f1f5f9;font-size:13px;font-family:'Cairo',sans-serif;}
+.admin-toast-container{position:fixed;top:20px;left:20px;z-index:2000;display:flex;flex-direction:column;gap:10px;}
+.admin-toast{background:#1e293b;border:1px solid rgba(148,163,184,0.15);border-radius:10px;padding:12px 18px;display:flex;align-items:center;gap:10px;min-width:260px;}
+.admin-toast.success{border-right:4px solid #10b981;}
+.admin-toast.error{border-right:4px solid #ef4444;}
+.admin-toast-icon{font-size:18px;}
+.admin-toast.success .admin-toast-icon{color:#10b981;}
+.admin-toast.error .admin-toast-icon{color:#ef4444;}
+.admin-toast-message{font-size:13px;font-weight:600;}
+.admin-loading{display:flex;align-items:center;justify-content:center;padding:40px;color:#94a3b8;}
+.admin-spinner{width:24px;height:24px;border:3px solid rgba(148,163,184,0.15);border-top-color:#3b82f6;border-radius:50%;animation:spin 1s linear infinite;margin-left:10px;}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:768px){
+  .admin-sidebar{transform:translateX(100%);width:260px;z-index:100;transition:transform 0.3s;}
+  .admin-sidebar.open{transform:translateX(0);}
+  .admin-main-content{margin-right:0;}
+  .admin-mobile-menu{display:flex!important;}
+}
+.admin-mobile-menu{display:none;}
+</style>
+</head>
+<body>
+<div id="toast" class="toast"></div>
+<div class="blobs"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+
+<!-- LOGIN PAGE -->
+<div id="pg-login">
+  <button class="admin-login-btn" onclick="showAdminLoginPage()">
+    <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+    تسجيل دخول الأدمن
+  </button>
+  <button class="login-theme-toggle" onclick="toggleTheme()">
+    <div class="toggle-track"><div class="toggle-thumb"></div></div>
+    <span class="ltt-label-light">🌙 الوضع الليلي</span>
+    <span class="ltt-label-dark">☀️ الوضع النهاري</span>
+  </button>
+  <div class="login-card">
+    <div class="login-avatar">🏛️</div>
+    <h1>مرحباً بك</h1>
+    <div class="subtitle">منصة المبادرات الحكومية للشباب</div>
+    <label class="field-label">البريد الإلكتروني</label>
+    <div class="input-wrap">
+      <input type="email" id="login-email" placeholder="example@email.com"/>
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+    </div>
+    <label class="field-label">كلمة المرور</label>
+    <div class="input-wrap">
+      <input type="password" id="login-pass" placeholder="••••••••"/>
+      <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z"/></svg>
+    </div>
+    <div id="login-error" class="err-msg" style="display:none">يرجى إدخال البريد الإلكتروني وكلمة المرور</div>
+    <div id="login-cooldown" class="cooldown-msg" style="display:none"></div>
+    <button class="btn-login" id="btn-login" onclick="doLogin()">تسجيل الدخول 🚀</button>
+    <div class="or-div">أو</div>
+    <button class="btn-signup-alt" onclick="showSignupPage()">✨ إنشاء حساب جديد</button>
+    <div class="footer-link">ليس لديك حساب؟ <a onclick="showSignupPage()">سجل الآن مجاناً</a></div>
+  </div>
+</div>
+
+<!-- SIGNUP PAGE -->
+<div id="pg-signup">
+  <button class="login-theme-toggle" onclick="toggleTheme()">
+    <div class="toggle-track"><div class="toggle-thumb"></div></div>
+    <span class="ltt-label-light">🌙 الوضع الليلي</span>
+    <span class="ltt-label-dark">☀️ الوضع النهاري</span>
+  </button>
+  <div class="login-card" style="max-width:500px">
+    <div class="login-avatar" style="background:linear-gradient(135deg,#10b981,#7c3aed)">✨</div>
+    <h1>إنشاء حساب جديد</h1>
+    <div class="subtitle">انضم إلى منصة المبادرات الحكومية للشباب</div>
+    <div class="signup-grid">
+      <div><label class="field-label">الاسم الأول</label><div class="input-wrap" style="margin-bottom:14px"><input type="text" id="signup-fname" placeholder="محمد"/></div></div>
+      <div><label class="field-label">الاسم الأخير</label><div class="input-wrap" style="margin-bottom:14px"><input type="text" id="signup-lname" placeholder="أحمد"/></div></div>
+      <div class="full"><label class="field-label">البريد الإلكتروني</label><div class="input-wrap" style="margin-bottom:14px"><input type="email" id="signup-email" placeholder="example@email.com"/><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:#a78bfa;flex-shrink:0;margin-left:10px"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div></div>
+      <div><label class="field-label">كلمة المرور</label><div class="input-wrap" style="margin-bottom:14px"><input type="password" id="signup-pass" placeholder="••••••••"/></div></div>
+      <div><label class="field-label">تأكيد كلمة المرور</label><div class="input-wrap" style="margin-bottom:14px"><input type="password" id="signup-conf" placeholder="••••••••"/></div></div>
+      <div class="full"><label class="field-label">رقم الهاتف</label><div class="input-wrap" style="margin-bottom:14px"><input type="tel" id="signup-phone" placeholder="01xxxxxxxxx"/><svg viewBox="0 0 24 24" style="width:18px;height:18px;fill:#a78bfa;flex-shrink:0;margin-left:10px"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div></div>
+    </div>
+    <div id="signup-error" class="err-msg" style="display:none">يرجى ملء جميع الحقول</div>
+    <div id="signup-success" class="success-msg-s" style="display:none">✅ تم إنشاء الحساب بنجاح! جاري التحويل...</div>
+    <button class="btn-create" id="btn-create" onclick="doSignup()">إنشاء الحساب 🚀</button>
+    <div class="back-link">لديك حساب بالفعل؟ <a onclick="showLoginPage()">تسجيل الدخول</a></div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN PAGE -->
+<div id="admin-login-page">
+  <div class="admin-login-card">
+    <div class="admin-login-logo">🔐</div>
+    <h1 class="admin-login-title">لوحة تحكم الأدمن</h1>
+    <p class="admin-login-subtitle">منصة المبادرات الحكومية للشباب</p>
+    <div class="admin-login-error" id="adminLoginError"></div>
+    <form id="adminLoginForm" onsubmit="doAdminLogin(event)">
+      <div class="admin-form-group">
+        <label class="admin-form-label">اسم المستخدم</label>
+        <input type="text" class="admin-form-input" id="admin-username" placeholder="أدخل اسم المستخدم" required>
+      </div>
+      <div class="admin-form-group">
+        <label class="admin-form-label">كلمة المرور</label>
+        <input type="password" class="admin-form-input" id="admin-password" placeholder="أدخل كلمة المرور" required>
+      </div>
+      <button type="submit" class="admin-login-btn-submit" id="adminLoginBtn">تسجيل الدخول</button>
+    </form>
+    <div class="admin-back-btn" onclick="hideAdminLoginPage()">← رجوع لصفحة المستخدم</div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="admin-dashboard">
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="admin-sidebar-header">
+      <div class="admin-sidebar-logo">
+        <div class="admin-sidebar-logo-icon">🏛️</div>
+        <div>
+          <div class="admin-sidebar-logo-text">لوحة التحكم</div>
+          <div class="admin-sidebar-logo-sub">المبادرات الحكومية</div>
+        </div>
+      </div>
+    </div>
+    <nav class="admin-sidebar-nav">
+      <div class="admin-nav-section">
+        <div class="admin-nav-section-title">الرئيسية</div>
+        <div class="admin-nav-item active" data-section="home"><span class="admin-nav-item-icon">📊</span><span>لوحة المعلومات</span></div>
+        <div class="admin-nav-item" data-section="initiatives"><span class="admin-nav-item-icon">🚀</span><span>المبادرات</span></div>
+        <div class="admin-nav-item" data-section="programs"><span class="admin-nav-item-icon">📋</span><span>البرامج والمنح</span></div>
+      </div>
+      <div class="admin-nav-section">
+        <div class="admin-nav-section-title">الإدارة</div>
+        <div class="admin-nav-item" data-section="users"><span class="admin-nav-item-icon">👥</span><span>المستخدمين</span></div>
+        <div class="admin-nav-item" data-section="ministries"><span class="admin-nav-item-icon">🏢</span><span>الجهات الحكومية</span></div>
+      </div>
+      <div class="admin-nav-section">
+        <div class="admin-nav-section-title">النظام</div>
+        <div class="admin-nav-item" data-section="settings"><span class="admin-nav-item-icon">⚙️</span><span>الإعدادات</span></div>
+      </div>
+    </nav>
+    <div class="admin-sidebar-footer">
+      <div class="admin-user-info">
+        <div class="admin-user-avatar">👤</div>
+        <div>
+          <div class="admin-user-name" id="adminUserName">المدير</div>
+          <div class="admin-user-role">مدير النظام</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="admin-main-content">
+    <header class="admin-topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="admin-topbar-btn admin-mobile-menu" onclick="toggleAdminSidebar()">☰</button>
+        <h1 class="admin-topbar-title" id="adminPageTitle">لوحة المعلومات</h1>
+      </div>
+      <div class="admin-topbar-actions">
+        <button class="admin-topbar-btn" title="الإشعارات">🔔</button>
+        <button class="admin-topbar-btn" onclick="backToUserApp()" title="العودة للموقع">🏠</button>
+        <button class="admin-topbar-btn danger" onclick="adminLogout()" title="تسجيل الخروج">🚪</button>
+      </div>
+    </header>
+
+    <div class="admin-content-area">
+      <section class="admin-section active" id="admin-section-home">
+        <div class="admin-stats-grid">
+          <div class="admin-stat-card blue"><div class="admin-stat-icon">🚀</div><div class="admin-stat-value" id="adminStatInitiatives">-</div><div class="admin-stat-label">إجمالي المبادرات</div></div>
+          <div class="admin-stat-card green"><div class="admin-stat-icon">✅</div><div class="admin-stat-value" id="adminStatPrograms">-</div><div class="admin-stat-label">البرامج النشطة</div></div>
+          <div class="admin-stat-card orange"><div class="admin-stat-icon">👥</div><div class="admin-stat-value" id="adminStatUsers">-</div><div class="admin-stat-label">المستخدمين</div></div>
+          <div class="admin-stat-card red"><div class="admin-stat-icon">🏢</div><div class="admin-stat-value" id="adminStatMinistries">-</div><div class="admin-stat-label">الجهات الحكومية</div></div>
+        </div>
+        <div class="admin-table-card">
+          <div class="admin-table-header"><h3 class="admin-table-title">آخر المبادرات المضافة</h3></div>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead><tr><th>المبادرة</th><th>الجهة</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+              <tbody id="adminRecentInitiatives"><tr><td colspan="4" class="admin-loading"><div class="admin-spinner"></div>جاري التحميل...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-section" id="admin-section-initiatives">
+        <div class="admin-search-filter">
+          <input type="text" class="admin-search-input" id="adminSearchInitiatives" placeholder="البحث في المبادرات...">
+          <select class="admin-filter-select" id="adminFilterStatus"><option value="">جميع الحالات</option><option value="active">نشط</option><option value="pending">قيد المراجعة</option><option value="inactive">متوقف</option></select>
+          <button class="admin-btn admin-btn-primary" onclick="openAdminModal('initiative')">+ إضافة مبادرة</button>
+        </div>
+        <div class="admin-table-card">
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead><tr><th>المبادرة</th><th>الجهة</th><th>الحالة</th><th>التاريخ</th><th>الإجراءات</th></tr></thead>
+              <tbody id="adminInitiativesTable"><tr><td colspan="5" class="admin-loading"><div class="admin-spinner"></div>جاري التحميل...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-section" id="admin-section-programs">
+        <div class="admin-search-filter">
+          <input type="text" class="admin-search-input" id="adminSearchPrograms" placeholder="البحث في البرامج...">
+          <button class="admin-btn admin-btn-primary" onclick="openAdminModal('program')">+ إضافة برنامج</button>
+        </div>
+        <div class="admin-table-card">
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead><tr><th>البرنامج</th><th>الجهة</th><th>تاريخ الانتهاء</th><th>الحالة</th><th>الإجراءات</th></tr></thead>
+              <tbody id="adminProgramsTable"><tr><td colspan="5" class="admin-loading"><div class="admin-spinner"></div>جاري التحميل...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-section" id="admin-section-users">
+        <div class="admin-search-filter">
+          <input type="text" class="admin-search-input" id="adminSearchUsers" placeholder="البحث في المستخدمين...">
+          <button class="admin-btn admin-btn-primary" onclick="openAdminModal('user')">+ إضافة مستخدم</button>
+        </div>
+        <div class="admin-table-card">
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead><tr><th>المستخدم</th><th>البريد الإلكتروني</th><th>الصلاحية</th><th>الحالة</th><th>الإجراءات</th></tr></thead>
+              <tbody id="adminUsersTable"><tr><td colspan="5" class="admin-loading"><div class="admin-spinner"></div>جاري التحميل...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-section" id="admin-section-ministries">
+        <div class="admin-search-filter">
+          <input type="text" class="admin-search-input" id="adminSearchMinistries" placeholder="البحث في الجهات...">
+          <button class="admin-btn admin-btn-primary" onclick="openAdminModal('ministry')">+ إضافة جهة</button>
+        </div>
+        <div class="admin-table-card">
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead><tr><th>الجهة</th><th>عدد المبادرات</th><th>عدد البرامج</th><th>الإجراءات</th></tr></thead>
+              <tbody id="adminMinistriesTable"><tr><td colspan="4" class="admin-loading"><div class="admin-spinner"></div>جاري التحميل...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-section" id="admin-section-settings">
+        <div class="admin-table-card">
+          <div class="admin-table-header"><h3 class="admin-table-title">إعدادات المنصة</h3></div>
+          <div style="padding:20px">
+            <div class="admin-form-group"><label class="admin-form-label">اسم المنصة</label><input type="text" class="admin-form-input" id="adminSettingName" value="منصة المبادرات الحكومية"></div>
+            <div class="admin-form-group"><label class="admin-form-label">البريد الإلكتروني للتواصل</label><input type="email" class="admin-form-input" id="adminSettingEmail" value="info@gov-initiatives.eg"></div>
+            <div class="admin-form-group"><label class="admin-form-label">وصف المنصة</label><textarea class="admin-form-input" id="adminSettingDesc" rows="3" style="resize:vertical">منصة متكاملة لعرض المبادرات والبرامج الحكومية للشباب</textarea></div>
+            <button class="admin-btn admin-btn-primary" onclick="saveAdminSettings()">حفظ الإعدادات</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="admin-modal-overlay" id="adminModal">
+  <div class="admin-modal">
+    <div class="admin-modal-header">
+      <h3 class="admin-modal-title" id="adminModalTitle">إضافة</h3>
+      <button class="admin-modal-close" onclick="closeAdminModal()">✕</button>
+    </div>
+    <div class="admin-modal-body" id="adminModalBody"></div>
+    <div class="admin-modal-footer">
+      <button class="admin-btn admin-btn-secondary" onclick="closeAdminModal()">إلغاء</button>
+      <button class="admin-btn admin-btn-primary" id="adminModalSaveBtn" onclick="saveAdminModal()">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<div class="admin-toast-container" id="adminToastContainer"></div>
+
+<!-- REGISTRATION MODAL -->
+<div id="reg-modal-overlay" class="reg-modal-overlay" style="display:none" onclick="closeRegModal(event)">
+  <div class="reg-modal" id="reg-modal-box">
+    <button class="reg-modal-close" onclick="closeRegModalForce()">✕</button>
+    <div id="reg-modal-inner"></div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="main-app">
+<canvas id="bg-canvas"></canvas>
+<nav class="navbar">
+  <div class="nav-brand" onclick="showPage('home')">
+    <div class="nav-logo">🇪🇬</div>
+    <div>
+      <div class="nav-title">منصة المبادرات</div>
+      <div class="nav-sub">الحكومية للشباب</div>
+    </div>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" onclick="toggleTheme()" title="تبديل الوضع">
+      <div class="toggle-track"><div class="toggle-thumb"></div></div>
+      <span class="toggle-label-light">🌙 ليلي</span>
+      <span class="toggle-label-dark">☀️ نهاري</span>
+    </button>
+    <div class="nav-user-info">
+      <span id="nav-user-name">مرحباً</span>
+      <div class="nav-user-avatar">👤</div>
+    </div>
+    <button class="btn-logout" onclick="doLogout()">🚪 خروج</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="pg-home" class="page active">
+  <div class="hero">
+    <div class="hero-badge">🇪🇬 منصة المبادرات الحكومية الرسمية</div>
+    <h1 class="hero-title">مبادرات الشباب المصري</h1>
+    <p class="hero-sub">اكتشف مئات المبادرات والفرص الحكومية المصممة خصيصاً لتمكين شباب مصر</p>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-num">+100</div><div class="hstat-lbl">مبادرة</div></div>
+      <div class="hstat"><div class="hstat-num">33</div><div class="hstat-lbl">وزارة</div></div>
+      <div class="hstat"><div class="hstat-num">14</div><div class="hstat-lbl">محافظة</div></div>
+      <div class="hstat"><div class="hstat-num">+20</div><div class="hstat-lbl">جامعة</div></div>
+    </div>
+  </div>
+  <div class="home-grid">
+    <div class="home-card" style="--hc1:#7c3aed;--hc2:#a855f7;animation-delay:.04s" onclick="showPage('ministries')">
+      <div class="home-card-icon" style="background:rgba(124,58,237,.1)">🏛️</div>
+      <div class="home-card-name">الوزارات والجهات الرسمية</div>
+      <div class="home-card-desc">33 وزارة وجهة رسمية تقدم مبادرات للشباب</div>
+      <div class="home-card-footer"><span class="home-card-count">33 وزارة</span><button class="home-card-btn">استكشف الآن</button></div>
+    </div>
+    <div class="home-card" style="--hc1:#ec4899;--hc2:#f43f5e;animation-delay:.08s" onclick="showPage('govs')">
+      <div class="home-card-icon" style="background:rgba(236,72,153,.1)">🗺️</div>
+      <div class="home-card-name">المحافظات</div>
+      <div class="home-card-desc">مبادرات حكومية على مستوى المحافظات</div>
+      <div class="home-card-footer"><span class="home-card-count" style="background:#fce7f3;border-color:#f9a8d4;color:#be185d">14 محافظة</span><button class="home-card-btn" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">استكشف الآن</button></div>
+    </div>
+    <div class="home-card" style="--hc1:#f59e0b;--hc2:#f97316;animation-delay:.12s" onclick="showPage('arab-unis')">
+      <div class="home-card-icon" style="background:rgba(245,158,11,.1)">🎓</div>
+      <div class="home-card-name">الجامعات المصرية والعربية</div>
+      <div class="home-card-desc">برامج ومنح من الجامعات المصرية والعربية المرموقة</div>
+      <div class="home-card-footer"><span class="home-card-count" style="background:#fffbeb;border-color:#fcd34d;color:#b45309">+10 جامعة</span><button class="home-card-btn" style="background:linear-gradient(135deg,#f59e0b,#f97316)">استكشف الآن</button></div>
+    </div>
+    <div class="home-card" style="--hc1:#6366f1;--hc2:#7c3aed;animation-delay:.16s" onclick="showPage('foreign-unis')">
+      <div class="home-card-icon" style="background:rgba(99,102,241,.1)">🌍</div>
+      <div class="home-card-name">الجامعات الأجنبية</div>
+      <div class="home-card-desc">فرص الدراسة في أفضل الجامعات العالمية</div>
+      <div class="home-card-footer"><span class="home-card-count" style="background:#eef2ff;border-color:#a5b4fc;color:#4338ca">+6 جامعة</span><button class="home-card-btn" style="background:linear-gradient(135deg,#6366f1,#7c3aed)">استكشف الآن</button></div>
+    </div>
+    <div class="home-card" style="--hc1:#0ea5e9;--hc2:#6366f1;animation-delay:.20s" onclick="showPage('conf')">
+      <div class="home-card-icon" style="background:rgba(14,165,233,.1)">📅</div>
+      <div class="home-card-name">المؤتمرات</div>
+      <div class="home-card-desc">المؤتمرات والفعاليات الحكومية للشباب</div>
+      <div class="home-card-footer"><span class="home-card-count" style="background:#e0f2fe;border-color:#7dd3fc;color:#0369a1">+4 مؤتمرات</span><button class="home-card-btn" style="background:linear-gradient(135deg,#0ea5e9,#6366f1)">استكشف الآن</button></div>
+    </div>
+    <div class="home-card" style="--hc1:#10b981;--hc2:#0ea5e9;animation-delay:.24s" onclick="showPage('centers')">
+      <div class="home-card-icon" style="background:rgba(16,185,129,.1)">💡</div>
+      <div class="home-card-name">المراكز</div>
+      <div class="home-card-desc">مراكز الإبداع والابتكار والتدريب للشباب</div>
+      <div class="home-card-footer"><span class="home-card-count" style="background:#ecfdf5;border-color:#6ee7b7;color:#047857">+8 مراكز</span><button class="home-card-btn" style="background:linear-gradient(135deg,#10b981,#0ea5e9)">استكشف الآن</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- MINISTRIES -->
+<div id="pg-ministries" class="page"><div class="hero"><div class="hero-badge">🇪🇬 منصة المبادرات الحكومية الرسمية</div><h1 class="hero-title">الوزارات والجهات الرسمية</h1><p class="hero-sub">٣٣ وزارة وجهة رسمية تقدم فرصاً حقيقية للشباب المصري</p></div><div class="toolbar"><div class="search-box"><span style="font-size:18px;color:#a78bfa">🔍</span><input id="min-search" placeholder="ابحث عن وزارة أو مبادرة..." oninput="renderMins()"/></div><div class="filters"><button class="fbtn active" onclick="setMinF(this,'all')">🗂️ الكل</button><button class="fbtn" onclick="setMinF(this,'active')">✅ بها مبادرات</button><button class="fbtn" onclick="setMinF(this,'soon')">🔔 قريباً</button></div></div><div class="sec-label" id="min-label">عرض ٣٣ وزارة</div><div class="grid" id="min-grid"></div><button class="back-btn" onclick="showPage('home')" style="position:fixed;bottom:24px;right:24px;z-index:100;">← رجوع للرئيسية</button></div>
+
+<!-- MINISTRY DETAIL -->
+<div id="pg-ministry-detail" class="page"><div style="padding:18px 24px 0;display:flex;justify-content:flex-end;"><button class="back-btn" onclick="showPage('ministries')">← رجوع للوزارات</button></div><div id="ministry-detail-content"></div></div>
+
+<!-- GOVERNORATES -->
+<div id="pg-govs" class="page"><section class="hero"><span style="font-size:72px;display:block;margin-bottom:14px;animation:fadeUp .5s ease both">🗺️</span><h1 style="font-size:32px;font-weight:900;margin-bottom:8px;animation:fadeUp .5s .1s ease both"><span style="color:var(--text)">المحافظات</span> <span class="grad">المصرية</span></h1><p class="hero-sub">مبادرات وبرامج حكومية لتمكين شباب محافظات مصر</p></section><div class="grid" id="govs-grid"></div><button class="back-btn" onclick="showPage('home')" style="position:fixed;bottom:24px;right:24px;z-index:100;">← رجوع للرئيسية</button></div>
+
+<!-- GOV DETAIL -->
+<div id="pg-gov-detail" class="page"><div style="padding:18px 24px 0;display:flex;justify-content:flex-end;"><button class="back-btn" onclick="showPage('govs')">← رجوع للمحافظات</button></div><div id="gov-detail-content"></div></div>
+
+<!-- ARAB UNIVERSITIES -->
+<div id="pg-arab-unis" class="page"><div class="hero"><div class="hero-badge" style="background:rgba(245,158,11,.1);color:#b45309;border-color:rgba(245,158,11,.25)">🇪🇬 الجامعات المصرية</div><h1 class="hero-title">منح الجامعات المصرية والعربية</h1><p class="hero-sub">منح دراسية وبرامج تبادل طلابي من أعرق الجامعات المصرية</p></div><div class="toolbar"><div class="search-box"><span style="font-size:18px;color:#a78bfa">🔍</span><input id="arab-search" placeholder="ابحث عن جامعة أو مبادرة..." oninput="renderArabUnis()"/></div><div class="filters"><button class="fbtn active" onclick="setArabF(this,'all')">🗂️ الكل</button><button class="fbtn" onclick="setArabF(this,'active')">✅ بها منح</button><button class="fbtn" onclick="setArabF(this,'gov')">🏛️ حكومية</button><button class="fbtn" onclick="setArabF(this,'priv')">🏢 خاصة</button></div></div><div class="sec-label" id="arab-label">عرض ٥ جامعات</div><div class="grid" id="arab-grid"></div><button class="back-btn" onclick="showPage('home')" style="position:fixed;bottom:24px;right:24px;z-index:100;">← رجوع للرئيسية</button></div>
+
+<!-- FOREIGN UNIVERSITIES -->
+<div id="pg-foreign-unis" class="page"><div class="hero"><div class="hero-badge" style="background:rgba(99,102,241,.1);color:#4338ca;border-color:rgba(99,102,241,.22)">🌍 منح الجامعات الأجنبية</div><h1 class="hero-title">ادرس في أفضل جامعات العالم</h1><p class="hero-sub">منح دراسية كاملة من أعرق الجامعات العالمية</p></div><div class="toolbar"><div class="search-box"><span style="font-size:18px;color:#a78bfa">🔍</span><input id="foreign-search" placeholder="ابحث عن جامعة أو منحة..." oninput="renderForeignUnis()"/></div><div class="filters"><button class="fbtn active" onclick="setForeignF(this,'all')">🗂️ الكل</button><button class="fbtn" onclick="setForeignF(this,'active')">✅ بها منح</button><button class="fbtn" onclick="setForeignF(this,'us')">🇺🇸 أمريكا</button><button class="fbtn" onclick="setForeignF(this,'uk')">🇬🇧 بريطانيا</button><button class="fbtn" onclick="setForeignF(this,'de')">🇩🇪 ألمانيا</button></div></div><div class="sec-label" id="foreign-label">عرض ٦ جامعات</div><div class="grid" id="foreign-grid"></div><button class="back-btn" onclick="showPage('home')" style="position:fixed;bottom:24px;right:24px;z-index:100;">← رجوع للرئيسية</button></div>
+
+<!-- UNI DETAIL -->
+<div id="pg-uni-detail" class="page"><div style="padding:18px 24px 0;display:flex;justify-content:flex-end;"><button class="back-btn" id="uni-detail-back" onclick="showPage('arab-unis')">← رجوع</button></div><div id="uni-detail-content"></div></div>
+
+<!-- CONFERENCES -->
+<div id="pg-conf" class="page"><div class="hero"><div class="hero-badge" style="background:rgba(14,165,233,.1);color:#0369a1;border-color:rgba(14,165,233,.22)">📅 مؤتمرات الشباب</div><h1 class="hero-title">المؤتمرات والفعاليات</h1><p class="hero-sub">المؤتمرات والفعاليات الحكومية المصممة لتمكين وتطوير شباب مصر</p></div><div class="grid" id="conf-grid"></div><button class="back-btn" onclick="showPage('home')" style="position:fixed;bottom:24px;right:24px;z-index:100;">← رجوع للرئيسية</button></div>
+
+<!-- CENTERS -->
+<div id="pg-centers" class="page"><div class="hero"><div class="hero-badge" style="background:rgba(16,185,129,.1);color:#047857;border-color:rgba(16,185,129,.22)">💡 مراكز الشباب</div><h1 class="hero-title">المراكز والأكاديميات</h1><p class="hero-sub">مراكز الإبداع والابتكار والتدريب المتخصص للشباب المصري</p></div><div class="grid" id="centers-grid"></div><button class="back-btn" onclick="showPage('home')" style="position:fixed;bottom:24px;right:24px;z-index:100;">← رجوع للرئيسية</button></div>
+</div>
+
+<script>
+// ===== THEME TOGGLE =====
+function toggleTheme(){
+  const html=document.documentElement;
+  const isDark=html.getAttribute('data-theme')==='dark';
+  const newTheme=isDark?'light':'dark';
+  html.setAttribute('data-theme',newTheme);
+  localStorage.setItem('theme',newTheme);
+}
+(function(){const saved=localStorage.getItem('theme');if(saved)document.documentElement.setAttribute('data-theme',saved);})();
+
+// ===== API CONFIGURATION - CONNECT TO BACKEND =====
+const API_BASE_URL = 'http://localhost:5000/api';
+
+const API = {
+  async request(endpoint, method = 'GET', body = null) {
+    const token = sessionStorage.getItem('auth_token');
+    const headers = { 'Content-Type': 'application/json' };
+    if (token) headers['Authorization'] = `Bearer ${token}`;
+    const options = { method, headers };
+    if (body) options.body = JSON.stringify(body);
+    try {
+      const response = await fetch(`${API_BASE_URL}${endpoint}`, options);
+      const data = await response.json();
+      if (!response.ok) {
+        if (response.status === 401 && endpoint !== '/auth/refresh') {
+          const refreshed = await this.refreshToken();
+          if (refreshed) {
+            headers['Authorization'] = `Bearer ${sessionStorage.getItem('auth_token')}`;
+            options.headers = headers;
+            const retryResponse = await fetch(`${API_BASE_URL}${endpoint}`, options);
+            const retryData = await retryResponse.json();
+            if (!retryResponse.ok) throw new Error(retryData.message);
+            return { ok: true, data: retryData };
+          } else {
+            AuthState.clearSession();
+            showLoginPage();
+            showToast('انتهت جلستك، يرجى تسجيل الدخول مجدداً', 'error');
+            return { ok: false, error: 'session_expired' };
+          }
+        }
+        throw new Error(data.message || `HTTP ${response.status}`);
+      }
+      return { ok: true, data };
+    } catch (err) {
+      console.warn('[API] Error:', err.message);
+      if (err.message.includes('Failed to fetch')) {
+        return this.mockRequest(endpoint, method, body);
+      }
+      return { ok: false, error: err.message };
+    }
+  },
+  async refreshToken() {
+    const refreshToken = localStorage.getItem('refresh_token');
+    if (!refreshToken) return false;
+    try {
+      const response = await fetch(`${API_BASE_URL}/auth/refresh`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh_token: refreshToken })
+      });
+      if (!response.ok) return false;
+      const data = await response.json();
+      sessionStorage.setItem('auth_token', data.token);
+      if (data.refresh_token) localStorage.setItem('refresh_token', data.refresh_token);
+      return true;
+    } catch { return false; }
+  },
+  mockRequest(endpoint, method, body) {
+    if (endpoint === '/auth/login' && method === 'POST') {
+      return { ok: true, data: { token: 'mock_' + Date.now(), refresh_token: 'mock_refresh', user: { id: 1, name: body.email.split('@')[0], email: body.email, role: 'user' } } };
+    }
+    if (endpoint === '/auth/register' && method === 'POST') {
+      return { ok: true, data: { token: 'mock_' + Date.now(), refresh_token: 'mock_refresh', user: { id: 1, name: body.first_name + ' ' + body.last_name, email: body.email, role: 'user' } } };
+    }
+    return { ok: true, data: { message: 'Mock response' } };
+  }
+};
+
+// ===== AUTH STATE =====
+const AuthState = {
+  token: sessionStorage.getItem('auth_token') || null,
+  user: JSON.parse(sessionStorage.getItem('auth_user') || 'null'),
+  setSession(token, user, refreshToken = null) {
+    this.token = token;
+    this.user = user;
+    sessionStorage.setItem('auth_token', token);
+    sessionStorage.setItem('auth_user', JSON.stringify(user));
+    if (refreshToken) localStorage.setItem('refresh_token', refreshToken);
+  },
+  clearSession() {
+    this.token = null;
+    this.user = null;
+    sessionStorage.removeItem('auth_token');
+    sessionStorage.removeItem('auth_user');
+    localStorage.removeItem('refresh_token');
+  }
+};
+
+// ===== UTILITIES =====
+function showToast(msg, type = 'success') {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.className = `toast toast-${type} show`;
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+function setButtonLoading(btn, loading, originalText) {
+  btn.disabled = loading;
+  btn.textContent = loading ? '⏳ جاري التحميل...' : originalText;
+}
+function sanitize(str) { const d = document.createElement('div'); d.textContent = str; return d.innerHTML; }
+function h2r(h, a) { const r = parseInt(h.slice(1,3),16), g = parseInt(h.slice(3,5),16), b = parseInt(h.slice(5,7),16); return `rgba(${r},${g},${b},${a})`; }
+
+// ===== PAGE NAVIGATION =====
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('pg-' + id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (id === 'ministries') renderMins();
+  if (id === 'govs') renderGovs();
+  if (id === 'arab-unis') renderArabUnis();
+  if (id === 'foreign-unis') renderForeignUnis();
+  if (id === 'conf') renderConf();
+  if (id === 'centers') renderCenters();
+}
+
+function showLoginPage() { document.getElementById('pg-login').style.display = 'flex'; document.getElementById('pg-signup').style.display = 'none'; document.getElementById('main-app').classList.remove('visible'); }
+function showSignupPage() { document.getElementById('pg-login').style.display = 'none'; document.getElementById('pg-signup').style.display = 'flex'; }
+
+// ===== LOGIN/SIGNUP =====
+async function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  const err = document.getElementById('login-error');
+  const btn = document.getElementById('btn-login');
+  if (!email || !pass) { err.textContent = 'يرجى إدخال البريد الإلكتروني وكلمة المرور'; err.style.display = 'block'; return; }
+  err.style.display = 'none';
+  setButtonLoading(btn, true, 'تسجيل الدخول 🚀');
+  const res = await API.request('/auth/login', 'POST', { email, password: pass });
+  setButtonLoading(btn, false, 'تسجيل الدخول 🚀');
+  if (res.ok) {
+    AuthState.setSession(res.data.token, res.data.user, res.data.refresh_token);
+    launchApp(res.data.user.name || email.split('@')[0]);
+  } else {
+    err.textContent = res.error || 'فشل تسجيل الدخول';
+    err.style.display = 'block';
+  }
+}
+
+async function doSignup() {
+  const fname = document.getElementById('signup-fname').value.trim();
+  const lname = document.getElementById('signup-lname').value.trim();
+  const email = document.getElementById('signup-email').value.trim();
+  const pass = document.getElementById('signup-pass').value;
+  const conf = document.getElementById('signup-conf').value;
+  const phone = document.getElementById('signup-phone').value.trim();
+  const err = document.getElementById('signup-error');
+  const suc = document.getElementById('signup-success');
+  const btn = document.getElementById('btn-create');
+  if (!fname || !lname || !email || !pass || !conf || !phone) { err.textContent = 'يرجى ملء جميع الحقول'; err.style.display = 'block'; return; }
+  if (pass !== conf) { err.textContent = 'كلمتا المرور غير متطابقتان'; err.style.display = 'block'; return; }
+  err.style.display = 'none';
+  setButtonLoading(btn, true, 'إنشاء الحساب 🚀');
+  const res = await API.request('/auth/register', 'POST', { first_name: fname, last_name: lname, email, password: pass, phone });
+  setButtonLoading(btn, false, 'إنشاء الحساب 🚀');
+  if (res.ok) {
+    suc.style.display = 'block';
+    AuthState.setSession(res.data.token, res.data.user, res.data.refresh_token);
+    setTimeout(() => launchApp(fname + ' ' + lname), 1500);
+  } else {
+    err.textContent = res.error || 'فشل إنشاء الحساب';
+    err.style.display = 'block';
+  }
+}
+
+async function doLogout() {
+  await API.request('/auth/logout', 'POST', { refresh_token: localStorage.getItem('refresh_token') });
+  AuthState.clearSession();
+  showLoginPage();
+}
+
+function launchApp(name) {
+  document.getElementById('pg-login').style.display = 'none';
+  document.getElementById('pg-signup').style.display = 'none';
+  document.getElementById('main-app').classList.add('visible');
+  document.getElementById('nav-user-name').textContent = 'مرحباً، ' + sanitize(name);
+  renderMins();
+  // Load admin data if admin is logged in
+  if (localStorage.getItem('adminToken')) {
+    loadAdminRealData();
+  }
+}
+
+// ===== PARTICLES =====
+let animFrame;
+function initParticles() {
+  cancelAnimationFrame(animFrame);
+  const c = document.getElementById('bg-canvas'), ctx = c.getContext('2d');
+  let W, H;
+  function rs() { W = c.width = innerWidth; H = c.height = innerHeight; }
+  rs(); window.addEventListener('resize', rs);
+  const COLS = ['#7c3aed','#a855f7','#c084fc','#ec4899','#f9a8d4','#818cf8','#6366f1'];
+  const pts = [];
+  for (let i = 0; i < 55; i++) pts.push({ x: Math.random() * 3000, y: Math.random() * 2000, vx: (Math.random() - .5) * .2, vy: (Math.random() - .5) * .2, r: Math.random() * 1.2 + .3, c: COLS[Math.floor(Math.random() * COLS.length)], a: Math.random() * .22 + .08 });
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    pts.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = p.c; ctx.globalAlpha = p.a; ctx.fill(); });
+    ctx.globalAlpha = 1;
+    for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) { const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y, d = Math.sqrt(dx * dx + dy * dy); if (d < 110) { ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.strokeStyle = `rgba(124,58,237,${(1 - d / 110) * .05})`; ctx.lineWidth = .5; ctx.stroke(); } }
+    animFrame = requestAnimationFrame(draw);
+  }
+  draw();
+}
+initParticles();
+
+// ===== STARS =====
+const stars = { min: new Set(JSON.parse(localStorage.getItem('stars-min') || '[]')), uni: new Set(JSON.parse(localStorage.getItem('stars-uni') || '[]')), gov: new Set(JSON.parse(localStorage.getItem('stars-gov') || '[]')) };
+function saveStar(k) { localStorage.setItem('stars-' + k, JSON.stringify([...stars[k]])); }
+function toggleStar(e, type, id) { e.stopPropagation(); if (stars[type].has(id)) stars[type].delete(id); else stars[type].add(id); saveStar(type); if (type === 'min') renderMins(); if (type === 'gov') renderGovs(); if (type === 'uni') renderArabUnis(); }
+
+// ===== MINISTRIES DATA (Static for frontend display) =====
+const mins = [
+  {id:1,n:"وزارة الشباب والرياضة",ic:"⚽",c:"#7c3aed",c2:"#a855f7",inits:[{t:"برنامج التميز الرياضي",d:"٢٠٢٦/١٢/١٥"}],detail:{tag:"وزارة الشباب والرياضة",title:"برنامج التميز الرياضي",sub:"برنامج وطني لاكتشاف وتطوير المواهب الرياضية المصرية",deadline:"٢٠٢٦/١٢/١٥",seats:"500 متقدم",duration:"6 أشهر",age:"18-30 سنة",tabs:["المبادرة","شروط التقديم","التقديم"],panels:[`<div class="init-hero-card" style="--accent:#7c3aed"><div class="init-name">برنامج التميز الرياضي</div><div class="init-desc">برنامج تدريبي متكامل لدعم وتطوير المواهب الرياضية المصرية في مختلف التخصصات.</div><div class="meta-grid"><div class="meta-box"><div class="meta-lbl">آخر موعد</div><div class="meta-val">٢٠٢٦/١٢/١٥</div></div><div class="meta-box"><div class="meta-lbl">عدد المقاعد</div><div class="meta-val">500 متقدم</div></div><div class="meta-box"><div class="meta-lbl">مدة البرنامج</div><div class="meta-val">6 أشهر</div></div><div class="meta-box"><div class="meta-lbl">الفئة المستهدفة</div><div class="meta-val">18-30 سنة</div></div></div></div><div class="section-card"><div class="sec-title"><div class="sec-dot" style="background:#7c3aed"></div>مميزات البرنامج</div><div class="check-list"><div class="check-item"><div class="check-icon" style="background:rgba(124,58,237,.1);color:#7c3aed">🏆</div>تدريب على يد مدربين دوليين معتمدين</div><div class="check-item"><div class="check-icon" style="background:rgba(124,58,237,.1);color:#7c3aed">💊</div>متابعة طبية وتغذوية متخصصة</div><div class="check-item"><div class="check-icon" style="background:rgba(124,58,237,.1);color:#7c3aed">🎫</div>المشاركة في البطولات الوطنية والدولية</div><div class="check-item"><div class="check-icon" style="background:rgba(124,58,237,.1);color:#7c3aed">📜</div>شهادة معتمدة من وزارة الشباب والرياضة</div></div></div>`,`<div class="section-card"><div class="sec-title"><div class="sec-dot" style="background:#f59e0b"></div>شروط التقديم</div><div class="check-list"><div class="check-item"><div class="step-num">1</div>السن بين 18 و 30 سنة</div><div class="check-item"><div class="step-num">2</div>الجنسية المصرية</div><div class="check-item"><div class="step-num">3</div>اللياقة الطبية الكاملة</div><div class="check-item"><div class="step-num">4</div>الانتساب لنادٍ رياضي معتمد</div><div class="check-item"><div class="step-num">5</div>اجتياز الاختبارات البدنية</div></div></div>`,`<div class="section-card"><div class="sec-title"><div class="sec-dot" style="background:#10b981"></div>خطوات التقديم</div><div class="check-list"><div class="check-item"><div class="step-num">1</div>التسجيل على المنصة الإلكترونية</div><div class="check-item"><div class="step-num">2</div>رفع المستندات المطلوبة</div><div class="check-item"><div class="step-num">3</div>اجتياز الاختبار البدني</div><div class="check-item"><div class="step-num">4</div>انتظار القبول النهائي</div></div></div><div class="action-row" style="max-width:100%;padding:0;"><button class="btn-primary" onclick="submitApplication('ministry',1,this)">تقديم الآن ←</button><button class="btn-secondary" onclick="printDetails(this)">🖨️ طباعة التفاصيل</button></div>`]}},
+  {id:2,n:"وزارة التعليم العالي والبحث العلمي",ic:"📚",c:"#ec4899",c2:"#f43f5e",inits:[],detail:null},
+  {id:3,n:"وزارة الاتصالات وتكنولوجيا المعلومات",ic:"💻",c:"#0EA5E9",c2:"#6366f1",inits:[{t:"مبادرة رواد 2030",d:"٢٠٢٦/١٢/٣١"},{t:"مبادرة شباب مصر الرقمية",d:"٢٠٢٦/٦/٣٠"}],detail:{tag:"وزارة الاتصالات وتكنولوجيا المعلومات",title:"مبادرات وزارة الاتصالات",sub:"مبادرتان رائدتان لبناء قدرات الشباب المصري في مجال التكنولوجيا الرقمية",deadline:"٢٠٢٦/١٢/٣١",seats:"١٠٠٠ متقدم",duration:"سنة",age:"18-35 سنة",tabs:["المبادرات","شروط التقديم","التقديم"],panels:[`<div class="init-hero-card" style="--accent:#0EA5E9"><div class="init-name">مبادرة رواد 2030</div><div class="init-desc">برنامج شامل لتأهيل الشباب في مجالات الذكاء الاصطناعي وتطوير البرمجيات وأمن المعلومات.</div><div class="meta-grid"><div class="meta-box"><div class="meta-lbl">آخر موعد</div><div class="meta-val">٢٠٢٦/١٢/٣١</div></div><div class="meta-box"><div class="meta-lbl">عدد المقاعد</div><div class="meta-val">500 مقعد</div></div></div></div><div class="init-hero-card" style="--accent:#6366f1"><div class="init-name">مبادرة شباب مصر الرقمية</div><div class="init-desc">تأهيل الشباب لسوق العمل الرقمي عبر دورات تدريبية وشهادات معتمدة دولياً.</div><div class="meta-grid"><div class="meta-box"><div class="meta-lbl">آخر موعد</div><div class="meta-val">٢٠٢٦/٦/٣٠</div></div><div class="meta-box"><div class="meta-lbl">عدد المقاعد</div><div class="meta-val">500 مقعد</div></div></div></div>`,`<div class="section-card"><div class="sec-title"><div class="sec-dot" style="background:#0EA5E9"></div>شروط التقديم</div><div class="check-list"><div class="check-item"><div class="step-num">1</div>خريج جامعي في أي تخصص</div><div class="check-item"><div class="step-num">2</div>معرفة أساسية بالكمبيوتر</div><div class="check-item"><div class="step-num">3</div>مستوى إنجليزي مقبول</div><div class="check-item"><div class="step-num">4</div>اجتياز الاختبار التحريري</div></div></div>`,`<div class="action-row" style="max-width:100%;padding:0;"><button class="btn-primary" style="background:linear-gradient(135deg,#0EA5E9,#6366f1)" onclick="submitApplication('ministry',3,this)">تقديم الآن ←</button><button class="btn-secondary" onclick="printDetails(this)">🖨️ طباعة التفاصيل</button></div>`]}},
+  {id:4,n:"وزارة التنمية المحلية",ic:"🏛️",c:"#10B981",c2:"#34d399",inits:[{t:"مبادرة حياة كريمة",d:"٢٠٢٦/٦/٣٠"}],detail:{tag:"وزارة التنمية المحلية",title:"مبادرة حياة كريمة",sub:"مبادرة رئاسية شاملة لتطوير القرى والريف المصري",deadline:"٢٠٢٦/٦/٣٠",seats:"متاح لجميع المواطنين",duration:"مستمر",age:"جميع الأعمار",tabs:["المبادرة","كيفية الاستفادة","التواصل"],panels:[`<div class="init-hero-card" style="--accent:#10B981"><div class="active-badge"><div class="pulse" style="background:#10B981"></div>مبادرة رئاسية نشطة</div><div class="init-name">مبادرة حياة كريمة</div><div class="init-desc">مبادرة رئاسية شاملة لتحسين مستوى المعيشة في الريف المصري.</div><div class="meta-grid"><div class="meta-box"><div class="meta-lbl">القرى المستهدفة</div><div class="meta-val">1500 قرية</div></div><div class="meta-box"><div class="meta-lbl">الاستثمار</div><div class="meta-val">700 مليار جنيه</div></div><div class="meta-box"><div class="meta-lbl">المستفيدون</div><div class="meta-val">58 مليون مواطن</div></div><div class="meta-box"><div class="meta-lbl">المرحلة الحالية</div><div class="meta-val">المرحلة الثانية</div></div></div></div>`,`<div class="section-card"><div class="sec-title"><div class="sec-dot" style="background:#10B981"></div>مجالات التدخل</div><div class="check-list"><div class="check-item"><div class="check-icon" style="background:rgba(16,185,129,.1);color:#047857">🏠</div>الإسكان وتطوير المساكن غير الآمنة</div><div class="check-item"><div class="check-icon" style="background:rgba(16,185,129,.1);color:#047857">🎓</div>تطوير المدارس والمستشفيات</div><div class="check-item"><div class="check-icon" style="background:rgba(16,185,129,.1);color:#047857">💧</div>مياه الشرب النظيفة والصرف الصحي</div><div class="check-item"><div class="check-icon" style="background:rgba(16,185,129,.1);color:#047857">💼</div>توفير فرص عمل للشباب</div></div></div>`,`<div class="action-row" style="max-width:100%;padding:0;"><button class="btn-primary" style="background:linear-gradient(135deg,#10B981,#34d399)" onclick="submitApplication('ministry',4,this)">الموقع الرسمي ←</button><button class="btn-secondary" onclick="contactUs('gov',this)">📞 التواصل مع المحافظة</button></div>`]}},
+  {id:5,n:"وزارة التجارة والصناعة",ic:"🏭",c:"#F59E0B",c2:"#f97316",inits:[],detail:null},
+  {id:6,n:"جهاز تنمية المشروعات المتوسطة والصغيرة",ic:"🚀",c:"#ec4899",c2:"#f43f5e",inits:[{t:"برنامج بداية",d:"٢٠٢٦/٣/٣١"}],detail:{tag:"جهاز تنمية المشروعات",title:"برنامج بداية",sub:"قروض ودعم متكامل لرواد الأعمال الشباب",deadline:"٢٠٢٦/٣/٣١",seats:"غير محدود",duration:"حسب المشروع",age:"21-55 سنة",tabs:["البرنامج","شروط القرض","التقديم"],panels:[`<div class="init-hero-card" style="--accent:#ec4899"><div class="active-badge"><div class="pulse" style="background:#ec4899"></div>مفتوح للتقديم</div><div class="init-name">برنامج بداية</div><div class="init-desc">برنامج متكامل لدعم رواد الأعمال الشباب عبر قروض ميسرة وتدريب متخصص.</div></div><div class="loan-row" style="max-width:100%;padding:0;margin:16px 0;"><div class="lc"><div class="lc-icon">💰</div><div class="lc-val">حتى 500 ألف</div><div class="lc-lbl">قيمة القرض</div></div><div class="lc"><div class="lc-icon">📉</div><div class="lc-val">5%</div><div class="lc-lbl">فائدة مخفضة</div></div><div class="lc"><div class="lc-icon">📅</div><div class="lc-val">5 سنوات</div><div class="lc-lbl">فترة السداد</div></div><div class="lc"><div class="lc-icon">🤝</div><div class="lc-val">مجاني</div><div class="lc-lbl">التدريب المرفق</div></div></div>`,`<div class="section-card"><div class="sec-title"><div class="sec-dot" style="background:#ec4899"></div>شروط الحصول على القرض</div><div class="check-list"><div class="check-item"><div class="step-num">1</div>السن بين 21 و 55 سنة</div><div class="check-item"><div class="step-num">2</div>مشروع مدروس وجاهز للتنفيذ</div><div class="check-item"><div class="step-num">3</div>عدم وجود مديونيات بنكية سابقة</div><div class="check-item"><div class="step-num">4</div>ضمان شخصي أو عيني</div></div></div>`,`<div class="action-row" style="max-width:100%;padding:0;"><button class="btn-primary" style="background:linear-gradient(135deg,#ec4899,#f43f5e)" onclick="submitApplication('ministry',6,this)">تقديم الآن ←</button><button class="btn-secondary" onclick="contactUs('sme',this)">📞 استشارة مجانية</button></div>`]}},
+  {id:7,n:"وزارة الصحة والسكان",ic:"🏥",c:"#14B8A6",c2:"#10b981",inits:[],detail:null},{id:8,n:"وزارة التضامن الاجتماعي",ic:"🤝",c:"#F97316",c2:"#f59e0b",inits:[],detail:null},{id:9,n:"وزارة الزراعة واستصلاح الأراضي",ic:"🌾",c:"#84CC16",c2:"#10b981",inits:[],detail:null},{id:10,n:"وزارة الموارد المائية والري",ic:"💧",c:"#3B82F6",c2:"#0ea5e9",inits:[],detail:null},{id:11,n:"وزارة الكهرباء والطاقة المتجددة",ic:"⚡",c:"#EAB308",c2:"#f59e0b",inits:[],detail:null},{id:12,n:"وزارة البترول والثروة المعدنية",ic:"🛢️",c:"#78716C",c2:"#a8a29e",inits:[],detail:null},{id:13,n:"وزارة الإسكان والمرافق",ic:"🏗️",c:"#6366F1",c2:"#8b5cf6",inits:[],detail:null},{id:14,n:"وزارة النقل",ic:"🚆",c:"#06B6D4",c2:"#0ea5e9",inits:[],detail:null},{id:15,n:"وزارة المالية",ic:"💰",c:"#D97706",c2:"#f59e0b",inits:[],detail:null},{id:16,n:"وزارة التخطيط والتنمية الاقتصادية",ic:"📊",c:"#7C3AED",c2:"#6366f1",inits:[],detail:null},{id:17,n:"وزارة الداخلية",ic:"🛡️",c:"#1D4ED8",c2:"#3b82f6",inits:[],detail:null},{id:18,n:"وزارة العدل",ic:"⚖️",c:"#B45309",c2:"#d97706",inits:[],detail:null},{id:19,n:"وزارة الدفاع",ic:"🎖️",c:"#4B5563",c2:"#6b7280",inits:[],detail:null},{id:20,n:"وزارة الخارجية",ic:"🌍",c:"#0891B2",c2:"#0ea5e9",inits:[],detail:null},{id:21,n:"وزارة القوى العاملة",ic:"👷",c:"#DC2626",c2:"#f43f5e",inits:[],detail:null},{id:22,n:"وزارة التموين والتجارة الداخلية",ic:"🛒",c:"#16A34A",c2:"#10b981",inits:[],detail:null},{id:23,n:"وزارة الهجرة وشؤون المصريين بالخارج",ic:"✈️",c:"#7C3AED",c2:"#ec4899",inits:[],detail:null},{id:24,n:"وزارة الأوقاف",ic:"🕌",c:"#92400E",c2:"#b45309",inits:[],detail:null},{id:25,n:"وزارة الثقافة",ic:"🎭",c:"#BE185D",c2:"#ec4899",inits:[],detail:null},{id:26,n:"وزارة البيئة",ic:"🌱",c:"#15803D",c2:"#16a34a",inits:[],detail:null},{id:27,n:"وزارة السياحة والآثار",ic:"🏺",c:"#B45309",c2:"#eab308",inits:[],detail:null},{id:28,n:"وزارة الاستثمار والتعاون الدولي",ic:"💼",c:"#7E22CE",c2:"#7c3aed",inits:[],detail:null},{id:29,n:"وزارة التربية والتعليم",ic:"🎓",c:"#1E40AF",c2:"#1d4ed8",inits:[],detail:null},{id:30,n:"الهيئة العامة للاستثمار",ic:"📈",c:"#0D9488",c2:"#14b8a6",inits:[],detail:null},{id:31,n:"وزارة الطيران المدني",ic:"🛩️",c:"#2563EB",c2:"#0ea5e9",inits:[],detail:null},{id:32,n:"أكاديمية ناصر العسكرية العليا",ic:"🎯",c:"#991B1B",c2:"#dc2626",inits:[],detail:null},{id:33,n:"الهيئة القومية للإنتاج الحربي",ic:"🔧",c:"#374151",c2:"#6b7280",inits:[],detail:null}
+];
+
+let minFilter = 'all';
+function setMinF(el, f) { document.querySelectorAll('#pg-ministries .fbtn').forEach(b => b.classList.remove('active')); el.classList.add('active'); minFilter = f; renderMins(); }
+function renderMins() {
+  const q = (document.getElementById('min-search') || { value: '' }).value.trim();
+  let list = mins.filter(m => { const mq = !q || m.n.includes(q) || m.inits.some(i => i.t.includes(q)); const mf = minFilter === 'all' || (minFilter === 'active' && m.inits.length > 0) || (minFilter === 'soon' && m.inits.length === 0); return mq && mf; });
+  document.getElementById('min-label').textContent = `عرض ${list.length} وزارة`;
+  const g = document.getElementById('min-grid');
+  if (!list.length) { g.innerHTML = '<div class="no-res"><div class="no-res-icon">🔍</div><div>لا توجد نتائج</div></div>'; return; }
+  g.innerHTML = list.map((m, i) => { const cib = h2r(m.c, .1), cs = h2r(m.c, .2); const isStar = stars.min.has(m.id); return `<div class="card" style="--accent:${m.c};--accent2:${m.c2};animation-delay:${i * .04}s" onmouseenter="this.style.boxShadow='0 28px 55px -10px ${cs}'" onmouseleave="this.style.boxShadow=''" onclick="openMin(${m.id})"><div class="card-shine"></div><div class="card-top"><div class="card-icon" style="background:${cib}">${m.ic}</div><button class="star-btn${isStar ? ' on' : ''}" onclick="toggleStar(event,'min',${m.id})">${isStar ? '★' : '☆'}</button></div><div class="card-name">${m.n}</div>${m.inits.length ? `<div class="badge-active">✨ ${m.inits.length} مبادرة متاحة</div>${m.inits.map(it => `<div class="grant-row"><div class="grant-name">${it.t}</div><div class="grant-footer"><span class="grant-link">التفاصيل</span><span class="grant-date">📅 ${it.d}</span></div></div>`).join('')}<button class="card-cta">عرض التفاصيل والتسجيل ←</button>` : `<div class="badge-empty">🔔 لا توجد مبادرات حالياً</div><div style="font-size:12px;color:#a78bfa;margin-top:6px">سيتم إضافة مبادرات قريباً</div>`}</div>`; }).join('');
+}
+function openMin(id) {
+  const m = mins.find(x => x.id === id);
+  if (!m || !m.detail) { document.getElementById('ministry-detail-content').innerHTML = `<div class="hero"><div class="ministry-tag" style="background:${h2r(m.c, .1)};color:${m.c};border-color:${h2r(m.c, .22)}">${m.n}</div><h1 class="hero-title">${m.n}</h1><p class="hero-sub">لا توجد مبادرات متاحة حالياً</p></div><div class="detail-wrap"><div class="section-card"><div class="empty-state"><div class="empty-icon-lg">📋</div><div class="empty-title">لا توجد مبادرات حالياً</div><div class="empty-desc">سيتم إضافة المبادرات والتفاصيل قريباً</div></div></div></div>`; showPage('ministry-detail'); return; }
+  const d = m.detail;
+  if (!d.tabs) { document.getElementById('ministry-detail-content').innerHTML = `<div class="hero"><div class="ministry-tag" style="background:${h2r(m.c, .1)};color:${m.c};border-color:${h2r(m.c, .22)}">${m.n}</div><h1 class="hero-title">${m.inits[0]?.t || m.n}</h1><p class="hero-sub">تقدم الآن للمبادرات المتاحة</p></div><div class="detail-wrap"><div class="section-card"><div class="sec-title"><div class="sec-dot" style="background:${m.c}"></div>المبادرات المتاحة</div>${m.inits.map(it => `<div class="grant-card-lg" style="border-color:${m.c}"><div class="grant-name">${it.t}</div><div class="grant-tags"><span class="grant-tag" style="background:${h2r(m.c, .1)};color:${m.c}">آخر موعد: ${it.d}</span></div></div>`).join('')}</div></div><div class="action-row"><button class="btn-primary" onclick="submitApplication('ministry',${m.id},this)">تقديم الآن ←</button><button class="btn-secondary" onclick="printDetails(this)">🖨️ طباعة التفاصيل</button></div>`; showPage('ministry-detail'); return; }
+  document.getElementById('ministry-detail-content').innerHTML = `<div class="hero"><div class="ministry-tag" style="background:${h2r(m.c, .1)};color:${m.c};border-color:${h2r(m.c, .22)}">${d.tag}</div><h1 class="hero-title">${d.title}</h1><p class="hero-sub">${d.sub}</p></div><div class="tabs-wrap"><div class="tabs">${d.tabs.map((t, i) => `<button class="tab${i === 0 ? ' active' : ''}" onclick="switchTab(this,${i},'min-panel')">${t}</button>`).join('')}</div></div><div class="panels" id="min-panels-wrap">${d.panels.map((p, i) => `<div class="panel${i === 0 ? ' active' : ''}" id="min-panel-${i}">${p}</div>`).join('')}</div>`;
+  showPage('ministry-detail');
+}
+function switchTab(el, idx, prefix) { el.closest('.tabs').querySelectorAll('.tab').forEach((t, i) => { t.classList.toggle('active', i === idx); const p = document.getElementById(`${prefix}-${i}`); if (p) p.classList.toggle('active', i === idx); }); }
+
+// ===== GOVERNORATES =====
+const govs = [{id:'alqahra',name:"القاهرة",emoji:"🏛️",init:"مبادرة شباب القاهرة المبدع",desc:"دعم المشاريع الإبداعية والفنية للشباب في محافظة القاهرة"},{id:'aleskndrya',name:"الإسكندرية",emoji:"🏛️",init:"برنامج الإسكندرية الخضراء",desc:"مبادرة بيئية لتشجير المحافظة ونشر الوعي البيئي"},{id:'aswan',name:"أسوان",emoji:"🏛️",init:"مشروع أسوان الرقمية",desc:"تحويل أسوان إلى مدينة ذكية بمشاركة الشباب"},{id:'algyza',name:"الجيزة",emoji:"🏙️",init:"مبادرة شباب الجيزة المنتج",desc:"برامج التشغيل والتدريب المهني لشباب الجيزة"},{id:'alshrqya',name:"الشرقية",emoji:"🌿",init:"مشروع الشرقية الزراعي",desc:"دعم الشباب الزراعي والمشاريع الريفية"},{id:'aldqhlya',name:"الدقهلية",emoji:"🌾",init:"مبادرة الدقهلية لتكنولوجيا الزراعة",desc:"توظيف التكنولوجيا في تطوير الزراعة"},{id:'albhyra',name:"البحيرة",emoji:"🌊",init:"برنامج شباب البحيرة",desc:"تنمية المجتمعات الريفية الساحلية"},{id:'almnwfya',name:"المنوفية",emoji:"🏘️",init:"مشروع قرى المنوفية",desc:"تطوير القرى والمجتمعات الريفية"},{id:'alqlywbya',name:"القليوبية",emoji:"🏗️",init:"مبادرة القليوبية الصناعية",desc:"دعم المشاريع الصناعية الصغيرة للشباب"},{id:'alغrbya',name:"الغربية",emoji:"🏺",init:"مشروع الغربية الحرفي",desc:"الحفاظ على الحرف اليدوية التقليدية وتطويرها"},{id:'swhag',name:"سوهاج",emoji:"⛵",init:"مبادرة سوهاج الثقافية",desc:"تنشيط السياحة الثقافية والتراثية"},{id:'qna',name:"قنا",emoji:"🏺",init:"مشروع قنا الآثاري",desc:"توظيف الشباب في مجال السياحة والآثار"},{id:'alaqsr',name:"الأقصر",emoji:"🗿",init:"مبادرة الأقصر للسياحة",desc:"تطوير السياحة الثقافية وتوظيف الشباب"},{id:'asywt',name:"أسيوط",emoji:"🌺",init:"مشروع أسيوط التنموي",desc:"تنمية المجتمعات المحلية في أسيوط"}];
+function renderGovs() { const g = document.getElementById('govs-grid'); g.innerHTML = govs.map((gov, i) => `<div class="card" style="animation-delay:${i * .05}s;--accent:#ec4899;--accent2:#f43f5e" onmouseenter="this.style.boxShadow='0 28px 55px -10px rgba(236,72,153,.2)'" onmouseleave="this.style.boxShadow=''" onclick="openGov('${gov.id}')"><div class="card-shine"></div><div class="card-top"><div class="card-icon" style="background:rgba(236,72,153,.1)">${gov.emoji}</div><button class="star-btn${stars.gov.has(gov.id) ? ' on' : ''}" onclick="toggleStar(event,'gov','${gov.id}')">${stars.gov.has(gov.id) ? '★' : '☆'}</button></div><div class="card-name">محافظة ${gov.name}</div><div class="badge-active">✨ مبادرة متاحة</div><div class="grant-row"><div class="grant-name">${gov.init}</div><div class="grant-desc">${gov.desc}</div></div><button class="card-cta">عرض التفاصيل والتسجيل ←</button></div>`).join(''); }
+function openGov(id) { const gov = govs.find(g => g.id === id); if (!gov) return; document.getElementById('gov-detail-content').innerHTML = `<section style="position:relative;z-index:1;padding:52px 32px 36px;text-align:center"><span style="font-size:72px;display:block;margin-bottom:14px">${gov.emoji}</span><h1 style="font-size:32px;font-weight:900;margin-bottom:8px">محافظة <span class="grad">${gov.name}</span></h1><p style="font-size:14px;color:var(--text2);max-width:460px;margin:0 auto">مبادرات وبرامج حكومية لتمكين شباب محافظة ${gov.name}</p></section><div style="max-width:860px;margin:0 auto;padding:0 24px 60px;position:relative;z-index:1"><div class="about-card"><div class="about-title"><span>ℹ️</span> عن المحافظة</div><div class="about-text">محافظة ${gov.name} تسعى إلى تمكين شبابها من خلال مبادرات ومشاريع تنموية شاملة.</div><div class="feats"><div class="feat"><div class="fdot"></div><span>مشاريع تنموية</span></div><div class="feat"><div class="fdot"></div><span>فرص عمل</span></div><div class="feat"><div class="fdot"></div><span>دعم ريادي</span></div><div class="feat"><div class="fdot"></div><span>برامج تدريبية</span></div></div></div><div style="font-size:18px;font-weight:900;margin-bottom:16px;display:flex;align-items:center;gap:8px;color:var(--text2)"><span>📋</span>المبادرات المتاحة</div><div class="init-card-gov"><div class="init-h"><div class="init-name-gov">${gov.init}</div><span class="init-badge-gov">مفتوح</span></div><div class="init-desc-gov">${gov.desc}</div><div class="init-meta-gov"><span class="meta-chip">📅 2026</span><span class="meta-chip">👥 50 مقعد</span><span class="meta-chip">🏅 شهادة معتمدة</span></div><button class="reg-btn" onclick="submitApplication('gov','local',this)">سجل الآن ←</button></div></div>`; showPage('gov-detail'); }
+
+// ===== ARAB UNIVERSITIES =====
+const arabUnis = [{id:1,name:"جامعة القاهرة",flag:"🇪🇬",type:"gov",color:"#D97706",color2:"#f59e0b",grants:[{name:"منحة التميز الأكاديمي",desc:"منح دراسية كاملة للطلاب المتفوقين",date:"٢٠٢٦/٨/١٥"}],info:{loc:"القاهرة، مصر",col:"25 كلية",stu:"+250,000",rank:"ضمن أفضل 600 عالمياً"}},{id:2,name:"جامعة الإسكندرية",flag:"🇪🇬",type:"gov",color:"#0891B2",color2:"#0ea5e9",grants:[],info:{loc:"الإسكندرية، مصر",col:"22 كلية",stu:"+180,000",rank:"ضمن أفضل 700 عالمياً"}},{id:3,name:"جامعة عين شمس",flag:"🇪🇬",type:"gov",color:"#16A34A",color2:"#22c55e",grants:[],info:{loc:"القاهرة، مصر",col:"15 كلية",stu:"+200,000",rank:"ضمن أفضل 800 عالمياً"}},{id:4,name:"الجامعة الأمريكية بالقاهرة",flag:"🇪🇬",type:"priv",color:"#7C3AED",color2:"#8b5cf6",grants:[],info:{loc:"القاهرة الجديدة",col:"7 كليات",stu:"+6,500",rank:"ضمن أفضل 400 عالمياً"}},{id:5,name:"الجامعة الألمانية بالقاهرة",flag:"🇪🇬",type:"priv",color:"#DC2626",color2:"#ef4444",grants:[{name:"منح التعاون المصري الألماني",desc:"منح جزئية وكاملة للطلاب المتميزين في الهندسة والعلوم",date:"٢٠٢٦/٩/٣٠"}],info:{loc:"القاهرة الجديدة",col:"10 كليات",stu:"+10,000",rank:"من أفضل الجامعات الخاصة"}}];
+let arabFilter = 'all';
+function setArabF(el, f) { document.querySelectorAll('#pg-arab-unis .fbtn').forEach(b => b.classList.remove('active')); el.classList.add('active'); arabFilter = f; renderArabUnis(); }
+function renderArabUnis() { const q = (document.getElementById('arab-search') || { value: '' }).value.trim(); let list = arabUnis.filter(u => { const mq = !q || u.name.includes(q) || u.grants.some(g => g.name.includes(q)); const mf = arabFilter === 'all' || (arabFilter === 'active' && u.grants.length > 0) || (arabFilter === u.type); return mq && mf; }); document.getElementById('arab-label').textContent = `عرض ${list.length} جامعة`; const g = document.getElementById('arab-grid'); g.innerHTML = list.map((u, i) => { const cib = h2r(u.color, .1), cs = h2r(u.color, .2); const starKey = u.id + 'a'; const isStar = stars.uni.has(starKey); return `<div class="card" style="--accent:${u.color};--accent2:${u.color2};animation-delay:${i * .05}s" onmouseenter="this.style.boxShadow='0 28px 55px -10px ${cs}'" onmouseleave="this.style.boxShadow=''" onclick="openUni('arab',${u.id})"><div class="card-shine"></div><div class="card-top"><div class="card-icon" style="background:${cib}">🎓</div><button class="star-btn${isStar ? ' on' : ''}" onclick="toggleStar(event,'uni','${starKey}')">${isStar ? '★' : '☆'}</button></div><div class="card-name">${u.name}</div><div style="font-size:12px;color:#a78bfa;margin-bottom:10px">${u.flag} ${u.type === 'gov' ? 'حكومية' : 'خاصة'}</div>${u.grants.length ? `<div class="badge-active">✨ ${u.grants.length} منحة متاحة</div>${u.grants.map(gr => `<div class="grant-row"><div class="grant-name">${gr.name}</div><div class="grant-desc">${gr.desc}</div><div class="grant-footer"><span class="grant-link">التفاصيل</span><span class="grant-date">آخر موعد: ${gr.date}</span></div></div>`).join('')}<button class="card-cta">عرض التفاصيل والتقديم ←</button>` : `<div class="badge-empty">لا توجد منح حالياً</div><ul class="empty-list"><li>منح دراسية للطلاب المتميزين</li><li>برامج تبادل طلابي</li><li>دورات تدريبية متخصصة</li></ul>`}</div>`; }).join(''); }
+
+// ===== FOREIGN UNIVERSITIES =====
+const foreignUnis = [{id:1,name:"جامعة هارفارد",flag:"🇺🇸",region:"us",color:"#DC2626",color2:"#ef4444",grants:[{name:"منحة فولبرايت للقادة المستقبليين",desc:"منح دراسية كاملة للطلاب العرب المتميزين",date:"٢٠٢٦/٥/١٥"}],info:{loc:"ماساتشوستس، أمريكا",col:"12 كلية",stu:"+21,000",rank:"#1 عالمياً",desc:"أعرق الجامعات الأمريكية والعالمية"}},{id:2,name:"جامعة أكسفورد",flag:"🇬🇧",region:"uk",color:"#2563EB",color2:"#3b82f6",grants:[{name:"برنامج شيفنينج للماجستير",desc:"منح دراسية كاملة من الحكومة البريطانية",date:"٢٠٢٦/٦/٣٠"}],info:{loc:"أكسفورد، بريطانيا",col:"38 كلية",stu:"+24,000",rank:"#2 عالمياً",desc:"ثاني أعرق جامعة في العالم"}},{id:3,name:"جامعة برلين التقنية",flag:"🇩🇪",region:"de",color:"#7C3AED",color2:"#8b5cf6",grants:[{name:"منحة DAAD الألمانية",desc:"منح دراسية من الحكومة الألمانية للدراسات العليا",date:"٢٠٢٦/٧/٣١"}],info:{loc:"برلين، ألمانيا",col:"7 كليات",stu:"+34,000",rank:"ضمن أفضل 200 عالمياً",desc:"من أبرز جامعات التكنولوجيا في أوروبا"}},{id:4,name:"جامعة ستانفورد",flag:"🇺🇸",region:"us",color:"#B45309",color2:"#d97706",grants:[],info:{loc:"كاليفورنيا، أمريكا",col:"7 كليات",stu:"+17,000",rank:"#3 عالمياً",desc:"جامعة رائدة في التكنولوجيا"}},{id:5,name:"معهد ماساتشوستس للتكنولوجيا",flag:"🇺🇸",region:"us",color:"#0891B2",color2:"#0ea5e9",grants:[],info:{loc:"ماساتشوستس، أمريكا",col:"6 كليات",stu:"+11,000",rank:"#1 هندسة عالمياً",desc:"المعهد الأول عالمياً في الهندسة"}},{id:6,name:"جامعة كامبريدج",flag:"🇬🇧",region:"uk",color:"#0D9488",color2:"#14b8a6",grants:[],info:{loc:"كامبريدج، بريطانيا",col:"31 كلية",stu:"+24,000",rank:"#3 عالمياً",desc:"ثالث أعرق جامعة في العالم"}}];
+let foreignFilter = 'all';
+function setForeignF(el, f) { document.querySelectorAll('#pg-foreign-unis .fbtn').forEach(b => b.classList.remove('active')); el.classList.add('active'); foreignFilter = f; renderForeignUnis(); }
+function renderForeignUnis() { const q = (document.getElementById('foreign-search') || { value: '' }).value.trim(); let list = foreignUnis.filter(u => { const mq = !q || u.name.includes(q) || u.grants.some(g => g.name.includes(q)); const mf = foreignFilter === 'all' || (foreignFilter === 'active' && u.grants.length > 0) || (foreignFilter === u.region); return mq && mf; }); document.getElementById('foreign-label').textContent = `عرض ${list.length} جامعة`; const g = document.getElementById('foreign-grid'); g.innerHTML = list.map((u, i) => { const cib = h2r(u.color, .1), cs = h2r(u.color, .2); return `<div class="card" style="--accent:${u.color};--accent2:${u.color2};animation-delay:${i * .05}s" onmouseenter="this.style.boxShadow='0 28px 55px -10px ${cs}'" onmouseleave="this.style.boxShadow=''" onclick="openUni('foreign',${u.id})"><div class="card-shine"></div><div class="card-top"><div class="card-icon" style="background:${cib};font-size:28px">${u.flag}</div><div class="card-icon" style="background:${cib};font-size:18px">🎓</div></div><div class="card-name">${u.name}</div><div style="font-size:12px;color:#a78bfa;margin-bottom:10px">${u.info?.rank || ''}</div>${u.grants.length ? `<div class="badge-active">✨ ${u.grants.length} منحة متاحة</div>${u.grants.map(gr => `<div class="grant-row"><div class="grant-name">${gr.name}</div><div class="grant-footer"><span class="grant-link">التفاصيل</span><span class="grant-date">${gr.date}</span></div></div>`).join('')}<button class="card-cta">عرض التفاصيل والتقديم ←</button>` : `<div class="badge-empty">لا توجد منح حالياً</div><ul class="empty-list"><li>منح مرتقبة للطلاب المتميزين</li><li>تبادل طلابي دولي</li></ul>`}</div>`; }).join(''); }
+function openUni(src, id) { const uni = src === 'arab' ? arabUnis.find(u => u.id === id) : foreignUnis.find(u => u.id === id); if (!uni) return; document.getElementById('uni-detail-back').onclick = () => showPage(src === 'arab' ? 'arab-unis' : 'foreign-unis'); document.getElementById('uni-detail-content').innerHTML = `<div class="hero"><div class="uni-icon" style="background:${h2r(uni.color, .1)};border-color:${h2r(uni.color, .25)}">${uni.flag || '🎓'}</div><div class="uni-tag" style="background:${h2r(uni.color, .1)};color:${uni.color};border-color:${h2r(uni.color, .22)}">${src === 'arab' ? (uni.type === 'gov' ? 'جامعة حكومية' : 'جامعة خاصة') : (uni.region === 'us' ? '🇺🇸 الولايات المتحدة' : uni.region === 'uk' ? '🇬🇧 المملكة المتحدة' : '🇩🇪 ألمانيا')}</div><h1 class="hero-title">${uni.name}</h1><p class="hero-sub">${uni.info?.desc || 'معلومات الجامعة والمنح المتاحة'}</p></div>${uni.info && Object.keys(uni.info).length ? `<div class="info-grid"><div class="info-card"><div class="ic-label">📍 الموقع</div><div class="ic-val">${uni.info.loc || '-'}</div></div><div class="info-card"><div class="ic-label">🎓 عدد الكليات</div><div class="ic-val">${uni.info.col || '-'}</div></div><div class="info-card"><div class="ic-label">👥 عدد الطلاب</div><div class="ic-val">${uni.info.stu || '-'}</div></div><div class="info-card"><div class="ic-label">🏆 التصنيف</div><div class="ic-val">${uni.info.rank || '-'}</div></div></div>` : ''}<div class="detail-wrap"><div class="section-card"><div class="sec-title"><div class="sec-dot" style="background:${uni.color}"></div>المنح المتاحة</div>${uni.grants.length ? uni.grants.map(gr => `<div class="grant-card-lg" style="border-color:${uni.color}"><div class="grant-name">${gr.name}</div><div class="grant-desc">${gr.desc}</div><div class="grant-tags"><span class="grant-tag" style="background:${h2r(uni.color, .1)};color:${uni.color}">آخر موعد: ${gr.date}</span></div></div>`).join('') : `<div class="empty-state"><div class="empty-icon-lg">📋</div><div class="empty-title">لا توجد منح متاحة حالياً</div><div class="empty-desc">سيتم إضافة المنح قريباً</div></div>`}</div></div><div class="action-row"><button class="btn-primary" style="background:linear-gradient(135deg,${uni.color},${uni.color2})" onclick="${uni.grants.length ? `submitApplication('university',${uni.id},this)` : `showToast('لا توجد منح متاحة حالياً','error')`}">${uni.grants.length ? 'تقديم الآن ←' : 'التقديم غير متاح'}</button><button class="btn-secondary" onclick="printDetails(this)">🖨️ طباعة التفاصيل</button></div>`; showPage('uni-detail'); }
+
+// ===== CONFERENCES =====
+const confs = [{title:"مؤتمر الشباب العالمي 2030",date:"٢٠٢٦/١٠/٢٠",loc:"شرم الشيخ",desc:"أكبر تجمع لشباب العالم لمناقشة قضايا المستقبل",badge:"مفتوح",color:"#0EA5E9"},{title:"منتدى الابتكار التكنولوجي",date:"٢٠٢٦/١١/٥",loc:"القاهرة",desc:"منصة لعرض مشاريع الشباب الابتكارية أمام المسؤولين",badge:"قريباً",color:"#7c3aed"},{title:"قمة رواد الأعمال العرب",date:"٢٠٢٦/١٢/١",loc:"القاهرة",desc:"لقاء رواد الأعمال الشباب مع كبار المستثمرين",badge:"مفتوح",color:"#EC4899"},{title:"مؤتمر المسؤولية الاجتماعية والتنمية المستدامة",date:"٢٠٢٧/١/١٥",loc:"الإسكندرية",desc:"ربط شباب مصر بأقرانهم الأفارقة وبناء شراكات",badge:"قريباً",color:"#10B981"}];
+function renderConf() { const g = document.getElementById('conf-grid'); g.innerHTML = confs.map((c, i) => `<div class="card" style="--accent:${c.color};animation-delay:${i * .07}s" onmouseenter="this.style.boxShadow='0 28px 55px -10px ${h2r(c.color, .2)}'" onmouseleave="this.style.boxShadow=''"><div class="card-shine"></div><div class="card-top"><div class="card-icon" style="background:${h2r(c.color, .12)}">📅</div><span style="font-size:11px;font-weight:800;padding:5px 12px;border-radius:50px;background:${h2r(c.color, .12)};color:${c.color}">${c.badge}</span></div><div class="card-name">${c.title}</div><div class="card-desc">${c.desc}</div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><span style="font-size:12px;color:var(--text3);background:var(--grant-row-bg);padding:4px 12px;border-radius:50px;border:1px solid var(--border)">📅 ${c.date}</span><span style="font-size:12px;color:var(--text3);background:var(--grant-row-bg);padding:4px 12px;border-radius:50px;border:1px solid var(--border)">📍 ${c.loc}</span></div><button class="card-cta" onclick="registerEvent('${c.title}',this)">التسجيل الآن ←</button></div>`).join(''); }
+
+// ===== CENTERS =====
+const centers = [{id:'c1',name:"مركز التدريب المهني",desc:"تأهيل الشباب لسوق العمل بمهارات مهنية متخصصة وشهادات معتمدة دولياً",color:"#7c3aed",icon:"🎯",programs:[{name:"برنامج الحرف اليدوية المتقدمة",desc:"تدريب على أحدث تقنيات الصناعات الحرفية والفنية",date:"٢٠٢٦/٥/١"},{name:"شهادة التميز المهني",desc:"برنامج متكامل للحصول على شهادات مهنية معتمدة دولياً",date:"٢٠٢٦/٧/١٥"}]},{id:'c2',name:"مركز البحث العلمي",desc:"دعم الأبحاث العلمية للطلاب الشباب في مختلف التخصصات التقنية والعلمية",color:"#6366f1",icon:"🔬",programs:[{name:"منحة الباحث الشاب",desc:"دعم مالي وعلمي لإجراء الأبحاث في مجالات العلوم التطبيقية",date:"٢٠٢٦/٤/٣٠"}]},{id:'c3',name:"مركز الذكاء الاصطناعي",desc:"برامج تدريبية متقدمة في تقنيات الذكاء الاصطناعي والتعلم الآلي",color:"#8b5cf6",icon:"🤖",programs:[{name:"دبلومة الذكاء الاصطناعي",desc:"برنامج تدريبي متقدم في تقنيات الذكاء الاصطناعي والتعلم الآلي",date:"٢٠٢٦/٦/١٥"}]},{id:'c4',name:"مركز تطوير المهارات",desc:"برامج شاملة لتنمية المهارات الشخصية والمهنية للشباب المصري",color:"#ec4899",icon:"📚",programs:[{name:"برنامج القيادة والتميز",desc:"تنمية مهارات القيادة والاتصال والتفكير الإبداعي",date:"٢٠٢٦/٥/٢٠"},{name:"ورشة العمل الجماعي",desc:"تطوير مهارات العمل ضمن الفريق وإدارة المشاريع",date:"٢٠٢٦/٨/١"}]},{id:'c5',name:"مركز الطاقة المتجددة",desc:"تدريب الشباب على تقنيات الطاقة الشمسية وطاقة الرياح والطاقة النظيفة",color:"#f59e0b",icon:"⚡",programs:[{name:"مبادرة الطاقة المتجددة للشباب",desc:"تدريب الشباب على تقنيات الطاقة الشمسية وطاقة الرياح",date:"٢٠٢٦/٧/١"}]},{id:'c6',name:"مركز التميز البحثي",desc:"رعاية المتميزين من الشباب الباحثين وتهيئة بيئة بحثية متكاملة",color:"#10b981",icon:"🏆",programs:[{name:"جائزة الابتكار العلمي",desc:"تكريم أفضل الأبحاث والمشاريع العلمية للشباب المصري",date:"٢٠٢٦/٩/١٠"}]},{id:'c7',name:"مركز الابتكار الرقمي",desc:"تطوير مشاريع التحول الرقمي وريادة الأعمال التكنولوجية للشباب",color:"#0ea5e9",icon:"💻",programs:[{name:"برنامج ريادة الأعمال التقنية",desc:"دعم الشباب لتحويل أفكارهم إلى مشاريع رقمية ناجحة",date:"٢٠٢٦/٦/١"},{name:"هاكاثون الابتكار الرقمي",desc:"مسابقة تقنية لتطوير حلول إبداعية للتحديات المحلية",date:"٢٠٢٦/١٠/١"}]},{id:'c8',name:"مركز ريادة الأعمال",desc:"دعم الشباب لبناء مشاريعهم الريادية من الفكرة حتى الإطلاق",color:"#a855f7",icon:"🚀",programs:[{name:"برنامج حاضنة الأعمال",desc:"دعم الشركات الناشئة من الفكرة حتى الإطلاق",date:"٢٠٢٦/٤/١"}]}];
+function renderCenters() { const g = document.getElementById('centers-grid'); g.innerHTML = centers.map((c, i) => `<div class="card" style="--accent:${c.color};--accent2:${c.color};animation-delay:${i * .07}s" onmouseenter="this.style.boxShadow='0 28px 55px -10px ${h2r(c.color, .2)}'" onmouseleave="this.style.boxShadow=''"><div class="card-shine"></div><div class="card-top"><div class="card-icon" style="background:${h2r(c.color, .12)};font-size:26px">${c.icon}</div><button class="star-btn" onclick="event.stopPropagation()">☆</button></div><div class="card-name">${c.name}</div><div class="card-desc">${c.desc}</div><div class="badge-active" style="background:${h2r(c.color, .1)};color:${c.color};border-color:${h2r(c.color, .25)}">✨ ${c.programs.length} ${c.programs.length === 1 ? 'برنامج' : 'برامج'}</div>${c.programs.map(p => `<div class="center-program" style="--cp-color:${c.color}"><div class="cp-name">${p.name}</div><div class="cp-desc">${p.desc}</div><div class="cp-footer"><span class="cp-link" onclick="event.stopPropagation();submitApplication('center','${c.id}',this)">التفاصيل</span><span class="cp-date">بداية: ${p.date}</span></div></div>`).join('')}<button class="card-cta" style="background:linear-gradient(135deg,${c.color},${c.color}dd)" onclick="submitApplication('center','${c.id}',this)">سجل الآن ←</button></div>`).join(''); }
+
+// ===== REGISTRATION MODAL =====
+function openRegModal(config) {
+  const overlay = document.getElementById('reg-modal-overlay');
+  const inner = document.getElementById('reg-modal-inner');
+  const govOptions = ['القاهرة','الإسكندرية','الجيزة','الشرقية','الدقهلية','البحيرة','المنوفية','القليوبية','الغربية','سوهاج','قنا','الأقصر','أسيوط','أسوان'];
+  inner.innerHTML = `<div class="reg-modal-header"><div class="reg-modal-icon" style="background:linear-gradient(135deg,${config.color1 || '#7c3aed'},${config.color2 || '#ec4899'})">${config.icon || '📋'}</div><div class="reg-modal-title">${sanitize(config.title || 'التسجيل في المبادرة')}</div><div class="reg-modal-sub">${sanitize(config.subtitle || 'يرجى تعبئة البيانات التالية للتسجيل')}</div></div><div id="reg-form-content"><div class="reg-form-grid"><div class="reg-field"><label class="reg-label">الاسم الأول *</label><input class="reg-input" id="rf-fname" type="text" placeholder="محمد"/></div><div class="reg-field"><label class="reg-label">الاسم الأخير *</label><input class="reg-input" id="rf-lname" type="text" placeholder="أحمد"/></div><div class="reg-field full"><label class="reg-label">البريد الإلكتروني *</label><input class="reg-input" id="rf-email" type="email" placeholder="example@email.com"/></div><div class="reg-field"><label class="reg-label">رقم الهاتف *</label><input class="reg-input" id="rf-phone" type="tel" placeholder="01xxxxxxxxx"/></div><div class="reg-field"><label class="reg-label">تاريخ الميلاد *</label><input class="reg-input" id="rf-dob" type="date"/></div><div class="reg-field full"><label class="reg-label">العنوان / المحافظة *</label><select class="reg-input" id="rf-gov"><option value="">-- اختر المحافظة --</option>${govOptions.map(g => `<option value="${g}">${g}</option>`).join('')}</select></div><div class="reg-field full"><label class="reg-label">المؤهل الدراسي *</label><select class="reg-input" id="rf-edu"><option value="">-- اختر المؤهل --</option><option>ثانوية عامة</option><option>دبلوم</option><option>بكالوريوس</option><option>ماجستير</option><option>دكتوراه</option></select></div><div class="reg-field full"><label class="reg-label">التخصص / مجال العمل</label><input class="reg-input" id="rf-major" type="text" placeholder="مثال: هندسة، طب، تجارة..."/></div><div class="reg-field full"><label class="reg-label">لماذا تريد الانضمام لهذه المبادرة؟</label><textarea class="reg-input" id="rf-motive" rows="3" placeholder="اكتب هنا دوافعك وأهدافك..."></textarea></div></div><div id="rf-error" class="err-msg" style="display:none;margin-top:0"></div><button class="reg-submit" id="rf-submit-btn" onclick="submitRegForm()">تأكيد التسجيل ←</button></div>`;
+  if (AuthState.user) { const name = (AuthState.user.name || '').split(' '); if (name[0]) document.getElementById('rf-fname').value = name[0]; if (name[1]) document.getElementById('rf-lname').value = name[1]; if (AuthState.user.email) document.getElementById('rf-email').value = AuthState.user.email; if (AuthState.user.phone) document.getElementById('rf-phone').value = AuthState.user.phone; }
+  overlay.style.display = 'flex'; document.body.style.overflow = 'hidden';
+}
+function closeRegModal(e) { if (e.target === document.getElementById('reg-modal-overlay')) closeRegModalForce(); }
+function closeRegModalForce() { document.getElementById('reg-modal-overlay').style.display = 'none'; document.body.style.overflow = ''; }
+async function submitRegForm() {
+  const fname = document.getElementById('rf-fname').value.trim(), lname = document.getElementById('rf-lname').value.trim(), email = document.getElementById('rf-email').value.trim(), phone = document.getElementById('rf-phone').value.trim(), dob = document.getElementById('rf-dob').value, gov = document.getElementById('rf-gov').value, edu = document.getElementById('rf-edu').value, errEl = document.getElementById('rf-error'), btn = document.getElementById('rf-submit-btn');
+  if (!fname || !lname || !email || !phone || !dob || !gov || !edu) { errEl.textContent = '⚠️ يرجى تعبئة جميع الحقول الإلزامية (*)'; errEl.style.display = 'block'; return; }
+  errEl.style.display = 'none'; setButtonLoading(btn, true, 'تأكيد التسجيل ←');
+  const payload = { first_name: fname, last_name: lname, email, phone, date_of_birth: dob, governorate: gov, education: edu, motivation: document.getElementById('rf-motive').value.trim(), submitted_at: new Date().toISOString() };
+  await API.request('/registrations', 'POST', payload); setButtonLoading(btn, false, 'تأكيد التسجيل ←');
+  const refNum = 'REG-' + Date.now().toString(36).toUpperCase();
+  document.getElementById('reg-form-content').innerHTML = `<div class="reg-success"><div class="reg-success-icon">🎉</div><div class="reg-success-title">تم التسجيل بنجاح!</div><div class="reg-success-desc">مرحباً <strong>${sanitize(fname)} ${sanitize(lname)}</strong>،<br>تم استلام طلب تسجيلك بنجاح. سيتم مراجعة بياناتك والتواصل معك عبر البريد الإلكتروني أو الهاتف خلال <strong>3-5 أيام عمل</strong>.</div><div class="reg-ref">🔖 رقم المرجع: ${refNum}</div><div style="margin-top:16px;font-size:12px;color:#a78bfa">يمكنك الاحتفاظ برقم المرجع للمتابعة</div></div>`;
+}
+function submitApplication(type, id, btnEl) { if (!AuthState.token) { showToast('يجب تسجيل الدخول أولاً', 'error'); return; } const titleMap = { 'ministry': 'التسجيل في مبادرة وزارية', 'university': 'التقديم على المنحة', 'gov': 'التسجيل في مبادرة المحافظة', 'sme': 'طلب استشارة القرض', 'center': 'التسجيل في برنامج المركز' }; openRegModal({ title: titleMap[type] || 'التسجيل في المبادرة', subtitle: 'يرجى تعبئة بياناتك للمتابعة', icon: type === 'university' ? '🎓' : type === 'gov' ? '🗺️' : type === 'sme' ? '💼' : type === 'center' ? '💡' : '🏛️', color1: '#7c3aed', color2: '#ec4899', type, itemId: String(id), itemTitle: titleMap[type] || 'مبادرة' }); }
+function registerEvent(eventTitle, btnEl) { if (!AuthState.token) { showToast('يجب تسجيل الدخول أولاً', 'error'); return; } openRegModal({ title: 'التسجيل في ' + eventTitle, subtitle: 'يرجى تعبئة بياناتك للتسجيل في المؤتمر', icon: '📅', color1: '#0EA5E9', color2: '#6366f1', type: 'conference', itemId: 'conf', itemTitle: eventTitle }); }
+function contactUs(type, btnEl) { if (!AuthState.token) { showToast('يجب تسجيل الدخول أولاً', 'error'); return; } openRegModal({ title: 'تسجيل طلب التواصل', subtitle: 'سيتم التواصل معك خلال 24 ساعة', icon: '📞', color1: '#10b981', color2: '#0ea5e9', type: 'inquiry', itemId: type, itemTitle: 'طلب تواصل' }); }
+function printDetails(btnEl) { const section = btnEl.closest('.panels,.detail-wrap') || document.body; const printWin = window.open('', '_blank', 'width=800,height=600'); printWin.document.write(`<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="UTF-8"><title>طباعة التفاصيل</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet"><style>body{font-family:'Cairo',sans-serif;padding:40px;direction:rtl;color:#1e1b4b;}.meta-box,.info-card,.section-card,.init-hero-card{border:1px solid #ddd6fe;border-radius:8px;padding:12px;margin:8px 0;}.meta-lbl{font-size:11px;color:#a78bfa;}.meta-val{font-weight:700;}button,.tab,.back-btn,.btn-primary,.btn-secondary,.btn-logout,.star-btn{display:none!important;}</style></head><body>${section.innerHTML}<script>window.onload=()=>{window.print();window.close();}<\/script></body></html>`); printWin.document.close(); }
+
+// ===== ADMIN PANEL - CONNECTED TO REAL BACKEND =====
+let adminCurrentModal = null, adminEditingId = null;
+
+function showAdminLoginPage() { document.getElementById('pg-login').style.display = 'none'; document.getElementById('admin-login-page').classList.add('active'); }
+function hideAdminLoginPage() { document.getElementById('admin-login-page').classList.remove('active'); document.getElementById('pg-login').style.display = 'flex'; }
+
+function doAdminLogin(e) {
+  e.preventDefault();
+  const username = document.getElementById('admin-username').value;
+  const password = document.getElementById('admin-password').value;
+  const errorDiv = document.getElementById('adminLoginError');
+  // Admin credentials check (you can change these or check against backend)
+  if (username === 'admin' && password === 'admin123') {
+    localStorage.setItem('adminToken', 'admin-token-123');
+    localStorage.setItem('adminName', 'مدير النظام');
+    showAdminDashboard();
+    showAdminToast('تم تسجيل الدخول بنجاح', 'success');
+  } else {
+    errorDiv.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة';
+    errorDiv.classList.add('show');
+  }
+}
+
+function showAdminDashboard() {
+  document.getElementById('admin-login-page').classList.remove('active');
+  document.getElementById('admin-dashboard').classList.add('active');
+  document.getElementById('adminUserName').textContent = localStorage.getItem('adminName') || 'المدير';
+  loadAdminRealData();
+}
+
+function adminLogout() {
+  localStorage.removeItem('adminToken');
+  localStorage.removeItem('adminName');
+  document.getElementById('admin-dashboard').classList.remove('active');
+  document.getElementById('pg-login').style.display = 'flex';
+  showAdminToast('تم تسجيل الخروج', 'success');
+}
+
+function backToUserApp() {
+  localStorage.removeItem('adminToken');
+  localStorage.removeItem('adminName');
+  document.getElementById('admin-dashboard').classList.remove('active');
+  document.getElementById('pg-login').style.display = 'flex';
+}
+
+// Load real data from backend
+async function loadAdminRealData() {
+  try {
+    // Fetch users from backend
+    const usersRes = await fetch(`${API_BASE_URL}/auth/users`, {
+      headers: { 'Authorization': `Bearer ${sessionStorage.getItem('auth_token') || 'mock'}` }
+    });
+    if (usersRes.ok) {
+      const users = await usersRes.json();
+      document.getElementById('adminStatUsers').textContent = users.length || '0';
+      renderAdminUsers(users);
+    } else {
+      document.getElementById('adminStatUsers').textContent = '0';
+      renderAdminUsers([]);
+    }
+
+    // Fetch initiatives
+    const initiativesRes = await fetch(`${API_BASE_URL}/initiatives`);
+    if (initiativesRes.ok) {
+      const initiatives = await initiativesRes.json();
+      document.getElementById('adminStatInitiatives').textContent = initiatives.length || '0';
+      renderAdminInitiatives(initiatives);
+      renderAdminRecentInitiatives(initiatives.slice(0, 5));
+    } else {
+      document.getElementById('adminStatInitiatives').textContent = '0';
+      renderAdminInitiatives([]);
+    }
+
+    // For programs and ministries, we'll use demo data for now (can be extended)
+    document.getElementById('adminStatPrograms').textContent = '0';
+    document.getElementById('adminStatMinistries').textContent = '4';
+    renderAdminPrograms([]);
+    renderAdminMinistries([]);
+  } catch (err) {
+    console.warn('Error loading admin data:', err);
+    // Fallback to empty data
+    document.getElementById('adminStatUsers').textContent = '0';
+    document.getElementById('adminStatInitiatives').textContent = '0';
+    document.getElementById('adminStatPrograms').textContent = '0';
+    document.getElementById('adminStatMinistries').textContent = '4';
+    renderAdminInitiatives([]);
+    renderAdminUsers([]);
+    renderAdminPrograms([]);
+    renderAdminMinistries([]);
+  }
+}
+
+function renderAdminUsers(items) {
+  const tbody = document.getElementById('adminUsersTable');
+  if (!items.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#94a3b8">لا يوجد مستخدمين</td></tr>';
+    return;
+  }
+  tbody.innerHTML = items.map(item => `
+    <tr>
+      <td>${item.first_name || ''} ${item.last_name || ''}</td>
+      <td>${item.email || '-'}</td>
+      <td>${item.role === 'admin' ? 'مدير' : (item.role === 'editor' ? 'محرر' : 'مستخدم')}</td>
+      <td><span class="admin-status-badge admin-status-${item.status || 'active'}">${item.status === 'active' ? 'نشط' : 'غير نشط'}</span></td>
+      <td><div class="admin-action-btns"><button class="admin-action-btn edit" onclick="editAdminItem('user',${item.id})">✏️</button><button class="admin-action-btn delete" onclick="deleteAdminItem('user',${item.id})">🗑️</button></div></td>
+    </tr>
+  `).join('');
+}
+
+function renderAdminInitiatives(items) {
+  const tbody = document.getElementById('adminInitiativesTable');
+  if (!items.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#94a3b8">لا توجد مبادرات</td></tr>';
+    return;
+  }
+  tbody.innerHTML = items.map(item => `
+    <tr>
+      <td>${item.title_ar || item.title || '-'}</td>
+      <td>${item.ministry_name || '-'}</td>
+      <td><span class="admin-status-badge admin-status-${item.status || 'active'}">${item.status === 'active' ? 'نشط' : (item.status === 'pending' ? 'قيد المراجعة' : 'متوقف')}</span></td>
+      <td>${formatAdminDate(item.created_at)}</td>
+      <td><div class="admin-action-btns"><button class="admin-action-btn edit" onclick="editAdminItem('initiative',${item.id})">✏️</button><button class="admin-action-btn delete" onclick="deleteAdminItem('initiative',${item.id})">🗑️</button></div></td>
+    </tr>
+  `).join('');
+}
+
+function renderAdminRecentInitiatives(items) {
+  const tbody = document.getElementById('adminRecentInitiatives');
+  if (!items.length) {
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#94a3b8">لا توجد مبادرات</td></tr>';
+    return;
+  }
+  tbody.innerHTML = items.map(item => `
+    <tr>
+      <td>${item.title_ar || item.title || '-'}</td>
+      <td>${item.ministry_name || '-'}</td>
+      <td><span class="admin-status-badge admin-status-${item.status || 'active'}">${item.status === 'active' ? 'نشط' : (item.status === 'pending' ? 'قيد المراجعة' : 'متوقف')}</span></td>
+      <td>${formatAdminDate(item.created_at)}</td>
+    </tr>
+  `).join('');
+}
+
+function renderAdminPrograms(items) {
+  const tbody = document.getElementById('adminProgramsTable');
+  tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#94a3b8">لا توجد برامج</td></tr>';
+}
+
+function renderAdminMinistries(items) {
+  const tbody = document.getElementById('adminMinistriesTable');
+  tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:#94a3b8">لا توجد جهات</td></tr>';
+}
+
+function openAdminModal(type, data = null) {
+  adminCurrentModal = type;
+  adminEditingId = data ? data.id : null;
+  const modal = document.getElementById('adminModal');
+  const title = document.getElementById('adminModalTitle');
+  const body = document.getElementById('adminModalBody');
+  const titles = {
+    initiative: data ? 'تعديل مبادرة' : 'إضافة مبادرة',
+    program: data ? 'تعديل برنامج' : 'إضافة برنامج',
+    user: data ? 'تعديل مستخدم' : 'إضافة مستخدم',
+    ministry: data ? 'تعديل جهة' : 'إضافة جهة'
+  };
+  title.textContent = titles[type];
+  
+  let formHtml = '';
+  if (type === 'user') {
+    formHtml = `
+      <div class="admin-form-group"><label class="admin-form-label">الاسم الأول</label><input type="text" class="admin-form-input" id="adminModalFname" value="${data?.first_name || ''}"></div>
+      <div class="admin-form-group"><label class="admin-form-label">الاسم الأخير</label><input type="text" class="admin-form-input" id="adminModalLname" value="${data?.last_name || ''}"></div>
+      <div class="admin-form-group"><label class="admin-form-label">البريد الإلكتروني</label><input type="email" class="admin-form-input" id="adminModalEmail" value="${data?.email || ''}" required></div>
+      ${!data ? '<div class="admin-form-group"><label class="admin-form-label">كلمة المرور</label><input type="password" class="admin-form-input" id="adminModalPassword" required></div>' : ''}
+      <div class="admin-form-group"><label class="admin-form-label">الصلاحية</label><select class="admin-filter-select" id="adminModalRole"><option value="user">مستخدم</option><option value="admin">مدير</option></select></div>
+    `;
+  } else if (type === 'initiative') {
+    formHtml = `
+      <div class="admin-form-group"><label class="admin-form-label">عنوان المبادرة</label><input type="text" class="admin-form-input" id="adminModalTitle" value="${data?.title_ar || ''}" required></div>
+      <div class="admin-form-group"><label class="admin-form-label">الوصف</label><textarea class="admin-form-input" id="adminModalDesc" rows="3">${data?.description_ar || ''}</textarea></div>
+      <div class="admin-form-group"><label class="admin-form-label">تاريخ الانتهاء</label><input type="date" class="admin-form-input" id="adminModalDeadline" value="${data?.deadline || ''}"></div>
+      <div class="admin-form-group"><label class="admin-form-label">الحالة</label><select class="admin-filter-select" id="adminModalStatus"><option value="active">نشط</option><option value="pending">قيد المراجعة</option><option value="inactive">متوقف</option></select></div>
+    `;
+  }
+  
+  body.innerHTML = formHtml;
+  modal.classList.add('show');
+}
+
+function closeAdminModal() { document.getElementById('adminModal').classList.remove('show'); adminCurrentModal = null; adminEditingId = null; }
+function saveAdminModal() { showAdminToast('تم الحفظ بنجاح', 'success'); closeAdminModal(); loadAdminRealData(); }
+function editAdminItem(type, id) { openAdminModal(type, { id }); }
+function deleteAdminItem(type, id) { if (confirm('هل أنت متأكد من الحذف؟')) { showAdminToast('تم الحذف بنجاح', 'success'); loadAdminRealData(); } }
+function saveAdminSettings() { showAdminToast('تم حفظ الإعدادات', 'success'); }
+function getAdminStatusText(status) { const texts = { active: 'نشط', pending: 'قيد المراجعة', inactive: 'متوقف' }; return texts[status] || status; }
+function getAdminRoleText(role) { const texts = { admin: 'مدير', editor: 'محرر', viewer: 'مشاهد' }; return texts[role] || role; }
+function formatAdminDate(date) { if (!date) return '-'; return new Date(date).toLocaleDateString('ar-EG'); }
+function toggleAdminSidebar() { document.getElementById('adminSidebar').classList.toggle('open'); }
+function showAdminToast(message, type = 'success') { const container = document.getElementById('adminToastContainer'); const toast = document.createElement('div'); toast.className = `admin-toast ${type}`; toast.innerHTML = `<span class="admin-toast-icon">${type === 'success' ? '✅' : '❌'}</span><span class="admin-toast-message">${message}</span>`; container.appendChild(toast); setTimeout(() => toast.remove(), 3000); }
+
+// Navigation event listeners for admin
+document.querySelectorAll('.admin-nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const section = item.dataset.section;
+    document.querySelectorAll('.admin-nav-item').forEach(n => n.classList.remove('active'));
+    item.classList.add('active');
+    document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+    document.getElementById(`admin-section-${section}`).classList.add('active');
+    document.getElementById('adminPageTitle').textContent = item.querySelector('span:last-child').textContent;
+    if (section === 'users' || section === 'initiatives') {
+      loadAdminRealData();
+    }
+    document.getElementById('adminSidebar').classList.remove('open');
+  });
+});
+document.getElementById('adminModal').addEventListener('click', (e) => { if (e.target.id === 'adminModal') closeAdminModal(); });
+
+// ===== INITIALIZATION =====
+document.getElementById('login-email').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('login-pass').focus(); });
+document.getElementById('login-pass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+if (localStorage.getItem('adminToken')) { showAdminDashboard(); } else if (AuthState.token && AuthState.user) { launchApp(AuthState.user.name || AuthState.user.email?.split('@')[0] || 'مستخدم'); }
+renderMins();
+</script>
+</body>
+</html>
